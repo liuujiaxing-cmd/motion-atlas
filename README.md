@@ -1,5 +1,7 @@
 # Motion Atlas · 22 种代码动效
 
+[在线试用 · Live demo](https://liuujiaxing-cmd.github.io/motion-atlas/)　·　[风格目录 JSON](https://liuujiaxing-cmd.github.io/motion-atlas/catalog.json)　·　[单帧示例](https://liuujiaxing-cmd.github.io/motion-atlas/frame.html?id=wuxia-pixel-ink&t=2.5)　·　[自检](https://liuujiaxing-cmd.github.io/motion-atlas/check.html)
+
 为一段讲解找画面时，可以先比较构图和运动方式，再选颜色与时间点。这里有 12 种平面与电影风格、10 种像素风格。所有画面都由 Canvas 2D 绘制，无需下载模型、视频或字体。
 
 **22 Canvas sketches, one frame interface.** Open `index.html` in a browser or choose a style from [catalog.json](catalog.json) and render a frame at a specific time. No API key or package installation required.
