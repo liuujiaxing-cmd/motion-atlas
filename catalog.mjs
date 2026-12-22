@@ -53,7 +53,7 @@ for (const s of styles) {
   );
   assert.ok(s.palette.length && s.palette.every((c) => /^#[a-f0-9]{6}$/i.test(c)));
 }
-for (const page of ["frame", "check", "index"]) {
+for (const page of ["frame", "check", "archive", "index"]) {
   const scripts = [...read(page + ".html").matchAll(/<script\s+src="\.\/([\w/-]+)\.js"/g)].map((m) => m[1]);
   assert.deepEqual(scripts.slice(0, files.length), files, page);
 }

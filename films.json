@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "collection": "Motion Atlas",
+  "baseUrl": "https://liuujiaxing-cmd.github.io/motion-atlas/",
+  "films": [
+    {
+      "id": "lantern",
+      "title": "一灯过涧",
+      "titleEn": "A Lantern over the Ravine",
+      "theme": "尺度与显隐",
+      "themeEn": "Scale and revelation",
+      "description": "一盏灯引出过桥的行旅，绢纹随之显出山体的尺度。",
+      "descriptionEn": "A traveler carrying a lantern crosses a bridge as a monumental mountain resolves out of woven silk.",
+      "techniques": [
+        "articulated walk cycles",
+        "height-dependent fog",
+        "dynamic lighting",
+        "procedural sound"
+      ],
+      "file": "films/lantern/lantern.mp4",
+      "poster": "films/lantern/poster.jpg",
+      "source": "https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/lantern",
+      "durationSeconds": 23,
+      "fps": 24,
+      "frames": 552,
+      "width": 720,
+      "height": 1280,
+      "audio": "AAC stereo, no dialogue",
+      "chapters": [
+        {
+          "seconds": 0,
+          "name": "绢面"
+        },
+        {
+          "seconds": 3,
+          "name": "灯出石间"
+        },
+        {
+          "seconds": 10,
+          "name": "过桥，群鸟起"
+        },
+        {
+          "seconds": 17,
+          "name": "灯隐，山留"
+        }
+      ],
+      "inspiration": {
+        "artist": "范宽",
+        "work": "谿山行旅图",
+        "collection": "台北故宫博物院",
+        "imageSource": "https://commons.wikimedia.org/wiki/File:Fan_Kuan_-_Travelers_Among_Mountains_and_Streams_-_Google_Art_Project.jpg"
+      }
+    }
+  ],
+  "archive": "catalog.json"
+}

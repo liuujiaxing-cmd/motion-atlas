@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Motion Atlas — 早期习作</title>
+    <meta
+      name="description"
+      content="探索 40 种用代码绘制的动态视觉风格。逐帧预览、导出图像与视频，或用 JavaScript 按时间渲染。"
+    />
+    <meta property="og:image" content="https://liuujiaxing-cmd.github.io/motion-atlas/overview.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle fill='%23eb4824' cx='32' cy='32' r='31'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./gallery.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="./archive.html" class="wordmark" id="home" aria-label="Motion Atlas 首页">
+          <svg viewBox="0 0 50 50" aria-hidden="true">
+            <g id="mark" stroke="currentColor" stroke-width="5">
+              <path d="M25 1V18" transform="rotate(0 25 25)" />
+              <path d="M25 1V18" transform="rotate(30 25 25)" />
+              <path d="M25 1V18" transform="rotate(60 25 25)" />
+              <path d="M25 1V18" transform="rotate(90 25 25)" />
+              <path d="M25 1V18" transform="rotate(120 25 25)" />
+              <path d="M25 1V18" transform="rotate(150 25 25)" />
+              <path d="M25 1V18" transform="rotate(180 25 25)" />
+              <path d="M25 1V18" transform="rotate(210 25 25)" />
+              <path d="M25 1V18" transform="rotate(240 25 25)" />
+              <path d="M25 1V18" transform="rotate(270 25 25)" />
+              <path d="M25 1V18" transform="rotate(300 25 25)" />
+              <path d="M25 1V18" transform="rotate(330 25 25)" />
+            </g>
+          </svg>
+          Motion Atlas</a
+        >
+        <span class="subtitle">早期习作</span>
+        <nav>
+          <a href="./index.html">精选展厅</a> <a href="#collection">习作索引</a>
+          <button id="api"><i data-i="code"></i>调用指南</button>
+          <a href="https://github.com/liuujiaxing-cmd/motion-atlas" target="_blank" rel="noopener"
+            >GitHub <i data-i="external"></i
+          ></a>
+        </nav>
+      </header>
+      <section id="feature" aria-label="当前作品">
+        <div id="stage">
+          <div id="player">
+            <canvas id="art" width="1280" height="720"></canvas>
+            <div class="transport">
+              <button id="play" aria-label="暂停"></button>
+              <output id="time" for="scrub">00.00</output>
+              <input
+                id="scrub"
+                type="range"
+                min="0"
+                max="7.999"
+                value="0"
+                step="0.001"
+                aria-label="播放位置，单位为秒"
+              />
+              <span>08.00</span>
+              <button id="full" aria-label="进入剧场"><i data-i="full"></i></button>
+            </div>
+          </div>
+        </div>
+        <article>
+          <div class="folio">
+            <span id="folio"></span
+            ><button class="icon" id="save" aria-label="收藏"><i data-i="heart"></i></button>
+          </div>
+          <div class="intro" aria-live="polite">
+            <div id="kind"></div>
+            <h1 id="title"></h1>
+            <p id="english" lang="en"></p>
+            <p id="desc"></p>
+          </div>
+          <div id="palette" aria-label="点击复制色值"></div>
+          <div class="tools">
+            <button id="download"><i data-i="download"></i>导出</button>
+            <button id="share" class="icon" aria-label="复制作品链接"><i data-i="link"></i></button>
+            <div class="switch">
+              <button class="icon" id="prev" aria-label="上一幅"><i data-i="left"></i></button>
+              <button class="icon" id="next" aria-label="下一幅"><i data-i="right"></i></button>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section id="collection">
+        <div class="heading">
+          <h2>作品索引 <sup id="count"></sup></h2>
+          <div class="search">
+            <i data-i="search"></i
+            ><input
+              id="search"
+              type="search"
+              placeholder="搜索风格、题材或 ID"
+              aria-label="搜索风格、题材或 ID"
+            />
+          </div>
+        </div>
+        <div class="filters">
+          <div id="filters"></div>
+          <button id="saved" aria-pressed="false">
+            <i data-i="heart"></i>收藏 <span id="savedCount">0</span>
+          </button>
+        </div>
+        <div id="grid"></div>
+        <div id="empty" hidden>没有匹配的作品。<button id="clear">查看全部</button></div>
+      </section>
+      <footer>
+        <span>Motion Atlas <span class="mono">/ 02</span></span
+        ><a href="https://github.com/liuujiaxing-cmd/motion-atlas/blob/main/REVIEW.md">创作手记 ↗</a
+        ><a href="#home">回到顶部 ↑</a>
+      </footer>
+    </main>
+    <dialog id="theater" aria-label="剧场">
+      <div class="theaterBar">
+        <button class="icon" id="back" aria-label="上一幅"><i data-i="left"></i></button
+        ><span id="theaterTitle"></span
+        ><button class="icon" id="forward" aria-label="下一幅"><i data-i="right"></i></button>
+      </div>
+    </dialog>
+    <dialog id="panel" aria-labelledby="panelTitle">
+      <div class="panelHead">
+        <h2 id="panelTitle">导出</h2>
+        <button id="close" class="icon" aria-label="关闭"><i data-i="close"></i></button>
+      </div>
+      <section id="exports">
+        <p id="exportDesc"></p>
+        <button class="row" id="png">保存当前帧 <span>PNG　↓</span></button>
+        <button class="row" id="webm">录制约 8 秒 <span>WebM　↓</span></button>
+        <p id="recordHint">录制时请让本页保持在前台，画面流畅度取决于设备。</p>
+      </section>
+      <section id="guide">
+        <p>
+          读取
+          <a href="https://liuujiaxing-cmd.github.io/motion-atlas/catalog.json" target="_blank" rel="noopener"
+            >catalog.json ↗</a
+          >，选择风格 ID 和时间。网页脚本可直接在画布上绘制。
+        </p>
+        <pre id="snippet"></pre>
+        <button class="row" id="copyCode">复制 JavaScript <i data-i="code"></i></button>
+        <a id="frameLink" class="row" target="_blank" rel="noopener">打开当前帧 <i data-i="external"></i></a>
+        <p>
+          时间从 0 秒起，小于 8 秒。单帧页就绪时，读取 <code>body[data-status="ready"] #frame</code>。<a
+            href="https://github.com/liuujiaxing-cmd/motion-atlas/blob/main/ARCHIVE.md#程序调用"
+            target="_blank"
+            rel="noopener"
+            >查看文档 ↗</a
+          >
+        </p>
+      </section>
+    </dialog>
+    <div id="message" role="status"></div>
+    <script src="./engine.js"></script>
+    <script src="./plates/print.js"></script>
+    <script src="./plates/light.js"></script>
+    <script src="./plates/design.js"></script>
+    <script src="./plates/cinema.js"></script>
+    <script src="./plates/instruments.js"></script>
+    <script src="./plates/pixel.js"></script>
+    <script src="./atlas.js"></script>
+    <script src="./gallery.js"></script>
+  </body>
+</html>
