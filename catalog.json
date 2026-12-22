@@ -1,334 +1,734 @@
 {
-  "version": 1,
+  "version": 2,
   "styles": [
     {
-      "id": "swiss-kinetic",
-      "name": "瑞士网格与动态排版",
-      "nameEn": "Swiss Kinetic Editorial",
+      "id": "ukiyoe-woodblock",
+      "technique": "浮世绘木刻",
+      "techniqueEn": "Ukiyo-e woodcut",
+      "name": "潮生",
+      "nameEn": "The Ninth Tide",
       "category": "classic",
+      "group": "print",
       "palette": [
-        "#F4F1EA",
-        "#111111",
-        "#E63926",
-        "#8C887E"
+        "#133048",
+        "#275577",
+        "#669ba3",
+        "#ece1be",
+        "#db4326"
       ],
-      "motion": "强阻尼弹性切入 · 遮罩推拉 · 12列网格节拍",
-      "useCases": "产品发布片、深度数据洞察、年度报告、观点输出",
+      "motion": "木刻排线沿浪脊翻卷，飞沫被风卷走",
+      "useCases": "海洋、旅行、片头",
       "seconds": 8
     },
     {
       "id": "ink-wash",
-      "name": "宣纸水墨与留白",
-      "nameEn": "Ink Wash & Xuan Paper",
+      "technique": "水墨山水",
+      "techniqueEn": "Ink wash",
+      "name": "烟岚",
+      "nameEn": "Mountains Beyond Mist",
       "category": "classic",
+      "group": "print",
       "palette": [
-        "#F3EDE0",
-        "#1C1F22",
-        "#5A656B",
-        "#B83227"
+        "#eee9db",
+        "#9eaba3",
+        "#475953",
+        "#182b2b",
+        "#b53721"
       ],
-      "motion": "墨滴晕染扩散 · 远山视差缓移 · 朱砂印章落款",
-      "useCases": "人文历史、哲学思辨、东方故事、纪录片章节片头",
+      "motion": "薄雾在皴擦的山石间流动，飞鸟掠过孤舟",
+      "useCases": "东方山水、诗歌、静场",
+      "seconds": 8
+    },
+    {
+      "id": "cyanotype",
+      "technique": "植物蓝晒",
+      "techniqueEn": "Cyanotype",
+      "name": "蓝晒蕨叶",
+      "nameEn": "Sun Print",
+      "category": "classic",
+      "group": "print",
+      "palette": [
+        "#062863",
+        "#0048a9",
+        "#569bd3",
+        "#e4f1d6"
+      ],
+      "motion": "两排羽叶随主脉弯曲，摇动时叠出深浅蓝影",
+      "useCases": "标本、自然史、植物",
+      "seconds": 8
+    },
+    {
+      "id": "copperplate",
+      "technique": "铜版雕刻",
+      "techniqueEn": "Copper engraving",
+      "name": "夜蛾图谱",
+      "nameEn": "Noctua",
+      "category": "classic",
+      "group": "print",
+      "palette": [
+        "#f2e4c1",
+        "#1a2927",
+        "#cb673f",
+        "#47604a"
+      ],
+      "motion": "铜版细线随两对翅膀改变透视",
+      "useCases": "昆虫、博物志、章节页",
+      "seconds": 8
+    },
+    {
+      "id": "paper-cut",
+      "technique": "立体纸雕",
+      "techniqueEn": "Layered paper",
+      "name": "林隙",
+      "nameEn": "Paper Forest",
+      "category": "classic",
+      "group": "print",
+      "palette": [
+        "#132e39",
+        "#146159",
+        "#72aba0",
+        "#e2c990",
+        "#f39d4d"
+      ],
+      "motion": "层叠纸张产生投影，鹿角随着抬头的动作轻轻偏转",
+      "useCases": "绘本、自然、手工",
+      "seconds": 8
+    },
+    {
+      "id": "stained-glass",
+      "technique": "彩绘玻璃",
+      "techniqueEn": "Stained glass",
+      "name": "玫瑰花窗",
+      "nameEn": "Rose Window",
+      "category": "classic",
+      "group": "print",
+      "palette": [
+        "#10162e",
+        "#184494",
+        "#008590",
+        "#b42b38",
+        "#ffb856"
+      ],
+      "motion": "彩玻窗格逐圈点亮，铅条分隔扇形纹样",
+      "useCases": "建筑、礼仪、音乐",
       "seconds": 8
     },
     {
       "id": "liquid-glass",
-      "name": "液态玻璃与虹彩光学",
-      "nameEn": "Liquid Glass & Iridescence",
+      "technique": "虹彩玻璃",
+      "techniqueEn": "Iridescent glass",
+      "name": "虹膜",
+      "nameEn": "Iridescence",
       "category": "classic",
+      "group": "light",
       "palette": [
-        "#070A14",
-        "#3B82F6",
-        "#A855F7",
-        "#67E8F9"
+        "#101324",
+        "#4fe2dc",
+        "#b98fff",
+        "#ffbeb2"
       ],
-      "motion": "流体色散渐变 · 玻璃边缘扫光 · 物理弹簧浮沉",
-      "useCases": "AI 产品发布、高端软件演示、科技品牌形象片",
-      "seconds": 8
-    },
-    {
-      "id": "risograph-collage",
-      "name": "孔版印刷与暖纸拼贴",
-      "nameEn": "Risograph Print & Collage",
-      "category": "classic",
-      "palette": [
-        "#FAF3E0",
-        "#FF5A5F",
-        "#1E4DD8",
-        "#F4B942"
-      ],
-      "motion": "套色错位 · 12fps 定格抖动 · 剪纸弹性弹出",
-      "useCases": "趣味科普、人文轻知识、播客切片、生活美学短片",
-      "seconds": 8
-    },
-    {
-      "id": "bauhaus",
-      "name": "包豪斯构成主义",
-      "nameEn": "Bauhaus Constructivist",
-      "category": "classic",
-      "palette": [
-        "#EDE6D6",
-        "#D93829",
-        "#1D4E89",
-        "#EAB308"
-      ],
-      "motion": "三原色几何咬合 · 45°斜轴锁位 · 强节奏机械感",
-      "useCases": "设计史、建筑/艺术科普、品牌宣言、强节奏卡点片",
-      "seconds": 8
-    },
-    {
-      "id": "retro-mac",
-      "name": "复古麦金塔桌面",
-      "nameEn": "Retro Macintosh OS 1984",
-      "category": "classic",
-      "palette": [
-        "#D8D4C8",
-        "#141414",
-        "#FFFFFF",
-        "#4A6FA5"
-      ],
-      "motion": "多窗口阶梯弹出 · 线框地球旋转 · 光标点击交互",
-      "useCases": "计算机史、编程/黑客文化、AI 进化史、怀旧产品致敬",
-      "seconds": 8
-    },
-    {
-      "id": "celestial-brass",
-      "name": "古典星图与黄铜仪",
-      "nameEn": "Celestial Brass & Star Atlas",
-      "category": "classic",
-      "palette": [
-        "#0B132B",
-        "#D4AF37",
-        "#EFE6D5",
-        "#3A506B"
-      ],
-      "motion": "嵌套星盘刻度缓旋 · 行星轨道巡航 · 星座连线点亮",
-      "useCases": "天文物理、数学史、宏大科学叙事、高级科普章节片头",
-      "seconds": 8
-    },
-    {
-      "id": "phosphor-oscilloscope",
-      "name": "赛博示波器与磷光矢量",
-      "nameEn": "Phosphor CRT Oscilloscope",
-      "category": "classic",
-      "palette": [
-        "#040B08",
-        "#39FF88",
-        "#D8FFE8",
-        "#14532D"
-      ],
-      "motion": "李萨如谐波变形 · 磷光余晖扫频 · 实时频谱读数",
-      "useCases": "信号处理、声学/电子工程、硬核数学演示、电子乐 MV",
-      "seconds": 8
-    },
-    {
-      "id": "ukiyoe-woodblock",
-      "name": "浮世绘波浪与木刻版画",
-      "nameEn": "Ukiyo-e Woodblock Print",
-      "category": "classic",
-      "palette": [
-        "#EFE3C8",
-        "#1B3B5F",
-        "#C84B31",
-        "#6E9A94"
-      ],
-      "motion": "多层次海浪律动 · 旭日渐升 · 印章题签",
-      "useCases": "文化故事、地理旅行、诗意短片、高辨识度艺术转场",
-      "seconds": 8
-    },
-    {
-      "id": "isometric-blueprint",
-      "name": "建筑蓝图与等轴测工程",
-      "nameEn": "Isometric Blueprint CAD",
-      "category": "classic",
-      "palette": [
-        "#0D2B52",
-        "#38BDF8",
-        "#F0F9FF",
-        "#F59E0B"
-      ],
-      "motion": "等轴测体块逐层拔起 · 尺寸标注动态绘制 · 截面扫描",
-      "useCases": "系统架构讲解、机械/工程原理、医学结构拆解、工业设计",
-      "seconds": 8
-    },
-    {
-      "id": "noir-cinema",
-      "name": "极简胶片电影与黑金暗房",
-      "nameEn": "35mm Noir Cinema",
-      "category": "classic",
-      "palette": [
-        "#09090B",
-        "#F5E6CC",
-        "#D97706",
-        "#27272A"
-      ],
-      "motion": "2.39:1 宽银幕 · 百叶窗光束扫过 · 变形宽银幕炫光",
-      "useCases": "人物传记、深度访谈开场、情绪叙事、电影感科普片头",
+      "motion": "扭转的透明薄片有连续彩色边缘和高光",
+      "useCases": "材质、唱片、产品",
       "seconds": 8
     },
     {
       "id": "bioluminescent-flow",
-      "name": "暗夜生物发光与粒子场",
-      "nameEn": "Bioluminescent Flow Field",
+      "technique": "生物荧光",
+      "techniqueEn": "Bioluminescence",
+      "name": "深水焰",
+      "nameEn": "Pelagia",
       "category": "classic",
+      "group": "light",
       "palette": [
-        "#040712",
-        "#00F0FF",
-        "#FF2E93",
-        "#FFD166"
+        "#020f22",
+        "#00587b",
+        "#18dde1",
+        "#ffd5a1"
       ],
-      "motion": "确定性涡旋流场 · 荧光拖尾粒子 · 数学公式悬浮卡",
-      "useCases": "数学/物理科普（《看得见的 XXX》2.0 升级版）、神经网络与复杂系统",
+      "motion": "伞状体收缩，发光触须以相位差传递波动",
+      "useCases": "海洋、生命、流体",
+      "seconds": 8
+    },
+    {
+      "id": "mercury-knot",
+      "technique": "液态金属",
+      "techniqueEn": "Liquid metal",
+      "name": "水银纽结",
+      "nameEn": "Mercury Knot",
+      "category": "classic",
+      "group": "light",
+      "palette": [
+        "#edece7",
+        "#1e2431",
+        "#607ba9",
+        "#ffffff"
+      ],
+      "motion": "三叶结围绕斜轴旋转，金属反光随管线走向流动",
+      "useCases": "数学、工业设计、时装",
+      "seconds": 8
+    },
+    {
+      "id": "prism",
+      "technique": "棱镜色散",
+      "techniqueEn": "Prism dispersion",
+      "name": "分光",
+      "nameEn": "Dispersion",
+      "category": "classic",
+      "group": "light",
+      "palette": [
+        "#111022",
+        "#f75c31",
+        "#f4df49",
+        "#28d8dd",
+        "#9486ff"
+      ],
+      "motion": "光线在棱镜的两次折射后展开成光谱",
+      "useCases": "光学、实验、舞台",
+      "seconds": 8
+    },
+    {
+      "id": "spiral-galaxy",
+      "technique": "粒子星云",
+      "techniqueEn": "Stellar particles",
+      "name": "旋臂",
+      "nameEn": "Island Universe",
+      "category": "classic",
+      "group": "light",
+      "palette": [
+        "#060913",
+        "#6468ab",
+        "#d4c4bb",
+        "#ffe8a2"
+      ],
+      "motion": "星团沿对数螺线排列，旋臂随转动舒展又收拢",
+      "useCases": "天文、宇宙尺度",
+      "seconds": 8
+    },
+    {
+      "id": "kinetic-mobile",
+      "technique": "动力装置",
+      "techniqueEn": "Kinetic sculpture",
+      "name": "重力剧场",
+      "nameEn": "Pendulum Choir",
+      "category": "classic",
+      "group": "light",
+      "palette": [
+        "#b7502b",
+        "#e4a362",
+        "#e3ceb9",
+        "#23191c"
+      ],
+      "motion": "相邻的悬球依次荡开，投影随球面远近聚散",
+      "useCases": "物理、韵律、装置艺术",
+      "seconds": 8
+    },
+    {
+      "id": "swiss-kinetic",
+      "technique": "瑞士排印",
+      "techniqueEn": "Swiss typography",
+      "name": "错拍排印",
+      "nameEn": "Offset",
+      "category": "classic",
+      "group": "design",
+      "palette": [
+        "#ef4229",
+        "#151615",
+        "#f6f0dc"
+      ],
+      "motion": "黑红两行字沿斜轴上移，左右反向错开",
+      "useCases": "字体、专辑、片头",
+      "seconds": 8
+    },
+    {
+      "id": "risograph-collage",
+      "technique": "孔版套印",
+      "techniqueEn": "Risograph",
+      "name": "苦橙",
+      "nameEn": "Bitter Orange",
+      "category": "classic",
+      "group": "design",
+      "palette": [
+        "#f7dda8",
+        "#f6421e",
+        "#152b96",
+        "#1b1b27"
+      ],
+      "motion": "双色孔版错印，果肉纹理与网点随切面转动",
+      "useCases": "饮食、独立出版、夏日海报",
+      "seconds": 8
+    },
+    {
+      "id": "bauhaus",
+      "technique": "包豪斯构成",
+      "techniqueEn": "Bauhaus geometry",
+      "name": "圆与杠杆",
+      "nameEn": "Balance Study",
+      "category": "classic",
+      "group": "design",
+      "palette": [
+        "#d9381e",
+        "#15171a",
+        "#f6d679",
+        "#144671"
+      ],
+      "motion": "圆盘、杠杆和半圆构件依次换位",
+      "useCases": "构成课、设计史、音乐节",
+      "seconds": 8
+    },
+    {
+      "id": "op-art",
+      "technique": "欧普艺术",
+      "techniqueEn": "Op art",
+      "name": "视错觉",
+      "nameEn": "Elastic Grid",
+      "category": "classic",
+      "group": "design",
+      "palette": [
+        "#f3f1e9",
+        "#151523",
+        "#485afa"
+      ],
+      "motion": "网格在两个移动的球面上拉伸和压缩",
+      "useCases": "知觉、节奏、视觉实验",
+      "seconds": 8
+    },
+    {
+      "id": "art-deco",
+      "technique": "装饰艺术",
+      "techniqueEn": "Art Deco",
+      "name": "鎏金剧院",
+      "nameEn": "Metropolis",
+      "category": "classic",
+      "group": "design",
+      "palette": [
+        "#0c252a",
+        "#c49354",
+        "#f5deb1",
+        "#285057"
+      ],
+      "motion": "金箔射线沿扇面起伏，楼顶以对称的节奏升降",
+      "useCases": "建筑、庆典、开幕",
+      "seconds": 8
+    },
+    {
+      "id": "type-echo",
+      "technique": "动态字体",
+      "techniqueEn": "Kinetic type",
+      "name": "回声",
+      "nameEn": "Echo Chamber",
+      "category": "classic",
+      "group": "design",
+      "palette": [
+        "#ddff49",
+        "#171619",
+        "#eee9d9"
+      ],
+      "motion": "层叠的字形沿纵深收束，拖出荧光残影",
+      "useCases": "现场视觉、电子乐、实验字体",
+      "seconds": 8
+    },
+    {
+      "id": "noir-cinema",
+      "technique": "黑色电影",
+      "techniqueEn": "Film noir",
+      "name": "百叶窗之后",
+      "nameEn": "The Last Witness",
+      "category": "classic",
+      "group": "cinema",
+      "palette": [
+        "#100f12",
+        "#513428",
+        "#b97542",
+        "#f8d997"
+      ],
+      "motion": "穿窗的斜光越过礼帽，浮尘和烟丝缓慢上升",
+      "useCases": "黑色电影、悬疑、戏剧",
+      "seconds": 8
+    },
+    {
+      "id": "sun-arcade",
+      "technique": "超现实建筑",
+      "techniqueEn": "Surreal architecture",
+      "name": "正午回廊",
+      "nameEn": "Arcade at Noon",
+      "category": "classic",
+      "group": "cinema",
+      "palette": [
+        "#1a646f",
+        "#f7c08c",
+        "#c96846",
+        "#512a35"
+      ],
+      "motion": "阳光掠过长廊与阶梯，悬浮的石球缓缓升降",
+      "useCases": "超现实主义、空间、建筑",
+      "seconds": 8
+    },
+    {
+      "id": "coastal-rail",
+      "technique": "赛璐璐动画",
+      "techniqueEn": "Cel animation",
+      "name": "海岸线",
+      "nameEn": "Summer Local",
+      "category": "classic",
+      "group": "cinema",
+      "palette": [
+        "#177ac2",
+        "#83e2f5",
+        "#fffae5",
+        "#124664",
+        "#d94131"
+      ],
+      "motion": "积云在海面堆叠，电车从架线下驶过",
+      "useCases": "手绘动画、夏日、旅行",
+      "seconds": 8
+    },
+    {
+      "id": "desert-procession",
+      "technique": "丝网海报",
+      "techniqueEn": "Screen print",
+      "name": "落日远征",
+      "nameEn": "Red Meridian",
+      "category": "classic",
+      "group": "cinema",
+      "palette": [
+        "#f04421",
+        "#f79d42",
+        "#9e251d",
+        "#210f1b"
+      ],
+      "motion": "巨日沉向地平线，细小的人影逆着沙纹前行",
+      "useCases": "史诗、荒漠、丝网海报",
+      "seconds": 8
+    },
+    {
+      "id": "rain-bokeh",
+      "technique": "夜景散焦",
+      "techniqueEn": "Urban bokeh",
+      "name": "玻璃上的雨",
+      "nameEn": "After Hours",
+      "category": "classic",
+      "group": "cinema",
+      "palette": [
+        "#10112e",
+        "#004688",
+        "#00dfea",
+        "#e02d5f",
+        "#ffc783"
+      ],
+      "motion": "霓虹焦外光斑水平流过，玻璃上的水珠各自下滑",
+      "useCases": "城市、夜行、氛围",
+      "seconds": 8
+    },
+    {
+      "id": "solar-limb",
+      "technique": "科幻光效",
+      "techniqueEn": "Cinematic flare",
+      "name": "日冕",
+      "nameEn": "First Light",
+      "category": "classic",
+      "group": "cinema",
+      "palette": [
+        "#03050d",
+        "#4a361c",
+        "#ff9732",
+        "#fff5c1"
+      ],
+      "motion": "遮挡边缘露出第一束日光，日冕随方位舒展",
+      "useCases": "太空、天文、开场",
+      "seconds": 8
+    },
+    {
+      "id": "celestial-brass",
+      "technique": "古典星图",
+      "techniqueEn": "Brass planisphere",
+      "name": "黄铜星盘",
+      "nameEn": "Planisphere",
+      "category": "classic",
+      "group": "instruments",
+      "palette": [
+        "#06172d",
+        "#b59254",
+        "#f1d696",
+        "#6d929c"
+      ],
+      "motion": "刻度、椭圆环与指针分层转动",
+      "useCases": "古典天文、时计、导航",
+      "seconds": 8
+    },
+    {
+      "id": "phosphor-oscilloscope",
+      "technique": "示波器余辉",
+      "techniqueEn": "Vector phosphor",
+      "name": "矢量余辉",
+      "nameEn": "Phosphor",
+      "category": "classic",
+      "group": "instruments",
+      "palette": [
+        "#021b18",
+        "#1ab67b",
+        "#9dffba",
+        "#d8fff2"
+      ],
+      "motion": "两个振荡信号改变相对相位，扫描亮点拖出余辉",
+      "useCases": "声音、电子、频率",
+      "seconds": 8
+    },
+    {
+      "id": "isometric-blueprint",
+      "technique": "轴测蓝图",
+      "techniqueEn": "Axonometric drawing",
+      "name": "剖开的房子",
+      "nameEn": "Exploded House",
+      "category": "classic",
+      "group": "instruments",
+      "palette": [
+        "#0c3270",
+        "#b8e5e8",
+        "#f6c15f",
+        "#204886"
+      ],
+      "motion": "轴测投影中楼层依次抬升，显示框架与内部空间",
+      "useCases": "建筑、空间说明、工业工程",
+      "seconds": 8
+    },
+    {
+      "id": "retro-mac",
+      "technique": "复古界面",
+      "techniqueEn": "Early desktop",
+      "name": "黑白工作站",
+      "nameEn": "Bitmap Studio",
+      "category": "classic",
+      "group": "instruments",
+      "palette": [
+        "#161618",
+        "#f6f2e6",
+        "#63635d",
+        "#d1cdc2"
+      ],
+      "motion": "单色网屏中，指针环绕着旋转的线框曲面",
+      "useCases": "计算机史、软件、设计工具",
+      "seconds": 8
+    },
+    {
+      "id": "contour-map",
+      "technique": "地形测绘",
+      "techniqueEn": "Terrain profiles",
+      "name": "等高线",
+      "nameEn": "Hypsometry",
+      "category": "classic",
+      "group": "instruments",
+      "palette": [
+        "#e2edcc",
+        "#b2cfba",
+        "#257672",
+        "#e25829"
+      ],
+      "motion": "地形连续穿过测绘平面，峰谷显露",
+      "useCases": "地理、地质、环境",
+      "seconds": 8
+    },
+    {
+      "id": "graphic-score",
+      "technique": "图形记谱",
+      "techniqueEn": "Graphic notation",
+      "name": "图形乐谱",
+      "nameEn": "Graphic Score",
+      "category": "classic",
+      "group": "instruments",
+      "palette": [
+        "#1c212d",
+        "#ff6746",
+        "#f2cf78",
+        "#7cacca"
+      ],
+      "motion": "色块标示乐句，游标扫过不同声部",
+      "useCases": "音乐、数据艺术、时间结构",
       "seconds": 8
     },
     {
       "id": "cyberpunk-pixel-rain",
-      "name": "霓虹雨夜像素赛博",
-      "nameEn": "Cyberpunk Pixel Rain",
+      "technique": "赛博朋克",
+      "techniqueEn": "Cyberpunk",
+      "name": "夜航快线",
+      "nameEn": "Night Express",
       "category": "pixel",
+      "group": "pixel",
       "palette": [
-        "#0D0E21",
-        "#FF2A85",
-        "#00F0FF",
-        "#FFB703"
+        "#09132a",
+        "#00488a",
+        "#20ecf5",
+        "#ff2984",
+        "#ffbe68"
       ],
-      "motion": "斜向像素雨丝 · 高架悬浮列车 · 霓虹招牌频闪与水面倒影",
-      "useCases": "科幻/AI 世界观故事、城市夜话、Lo-Fi 音乐 MV、赛博科普",
+      "motion": "高架列车横穿霓虹雨幕，水面倒影随波断裂",
+      "useCases": "赛博朋克、雨夜、都市",
       "seconds": 8
     },
     {
       "id": "gameboy-dmg",
-      "name": "掌机四色绿屏 Game Boy",
-      "nameEn": "Game Boy DMG-01 4-Color",
+      "technique": "四色掌机",
+      "techniqueEn": "Four-tone LCD",
+      "name": "苔城旅人",
+      "nameEn": "Moss Keep",
       "category": "pixel",
+      "group": "pixel",
       "palette": [
-        "#9BBC0F",
-        "#8BAC0F",
-        "#306230",
-        "#0F380F"
+        "#132e23",
+        "#386440",
+        "#8bac35",
+        "#cde26a"
       ],
-      "motion": "四色经典调色盘 · 英雄四帧步行循环 · RPG 打字机对话框",
-      "useCases": "游戏史、趣味互动科普、极客 Vlog 转场、怀旧叙事",
+      "motion": "四级明度与滚动远景，披风跟随步伐起伏",
+      "useCases": "掌机、冒险、怀旧游戏",
       "seconds": 8
     },
     {
       "id": "cozy-pixel-sunset",
-      "name": "治愈系 16-Bit 像素黄昏",
-      "nameEn": "Cozy 16-Bit Sunset Meadow",
+      "technique": "田园像素",
+      "techniqueEn": "Pastoral pixel art",
+      "name": "风车山丘",
+      "nameEn": "Amber Harvest",
       "category": "pixel",
+      "group": "pixel",
       "palette": [
-        "#FF7B54",
-        "#FFD56B",
-        "#3B2C59",
-        "#2D6A4F"
+        "#513d74",
+        "#f8795d",
+        "#ffc869",
+        "#6f4146",
+        "#2b2637"
       ],
-      "motion": "抖动晚霞云海 · 山丘风车缓转 · 暖窗炊烟与萤火虫",
-      "useCases": "治愈系叙事、生活/旅行短片、Lo-Fi 陪伴视频、温暖故事片头",
+      "motion": "斜阳穿过转动的风叶，风吹麦穗，流萤升起",
+      "useCases": "乡野、黄昏、慢生活",
       "seconds": 8
     },
     {
       "id": "iso-pixel-city",
-      "name": "等轴测像素微缩城市",
-      "nameEn": "Isometric Pixel Diorama",
+      "technique": "等距像素",
+      "techniqueEn": "Isometric pixel art",
+      "name": "斜街",
+      "nameEn": "Cross Town",
       "category": "pixel",
+      "group": "pixel",
       "palette": [
-        "#1B2234",
-        "#E07A5F",
-        "#64DFDF",
-        "#F4F1DE"
+        "#202d46",
+        "#5894a1",
+        "#f6bb70",
+        "#ba5367",
+        "#384d70"
       ],
-      "motion": "悬浮像素岛屿 · 等轴测建筑群 · 发光全息塔与像素无人机",
-      "useCases": "城市/经济科普、系统架构全景、产品生态演示、创意片头",
+      "motion": "等距街区中的车流错峰穿过路口，窗灯逐层亮起",
+      "useCases": "城市规划、沙盘、交通",
       "seconds": 8
     },
     {
       "id": "onebit-dither-noir",
-      "name": "1-Bit 黑白抖动像素",
-      "nameEn": "1-Bit Dither Noir",
+      "technique": "二值抖动",
+      "techniqueEn": "1-bit dithering",
+      "name": "守灯人",
+      "nameEn": "The Watch",
       "category": "pixel",
+      "group": "pixel",
       "palette": [
-        "#EAE6DA",
-        "#15141A",
-        "#8F8C84",
-        "#383640"
+        "#151422",
+        "#eeead7"
       ],
-      "motion": "纯黑白二值光影 · 旋转灯塔光束 · 海浪与悬崖剪影",
-      "useCases": "悬疑推理、历史事件复盘、暗黑哲学、高格调黑白叙事",
+      "motion": "灯塔扫过乱礁与海浪，明暗以有序二值抖动呈现",
+      "useCases": "黑白、航海、独立游戏",
       "seconds": 8
     },
     {
       "id": "synthwave-outrun-pixel",
-      "name": "蒸汽波落日公路像素",
-      "nameEn": "Outrun Synthwave Pixel",
+      "technique": "合成器浪潮",
+      "techniqueEn": "Synthwave",
+      "name": "西行公路",
+      "nameEn": "Magenta Run",
       "category": "pixel",
+      "group": "pixel",
       "palette": [
-        "#120428",
-        "#FF007F",
-        "#00F0FF",
-        "#FF6B00"
+        "#100934",
+        "#e719a9",
+        "#ff8052",
+        "#ffe996",
+        "#5ffafa"
       ],
-      "motion": "伪3D激光网格飞驰 · 切片落日 · 复古跑车霓虹尾灯",
-      "useCases": "电子音乐 MV、科技年度盘点、强节奏卡点开场、复古未来",
+      "motion": "路面网格向外加速，棕榈剪影从车身两侧掠过",
+      "useCases": "复古电子、赛车、合成器",
       "seconds": 8
     },
     {
       "id": "wuxia-pixel-ink",
-      "name": "东方像素水墨江湖",
-      "nameEn": "Eastern Wuxia Pixel Ink",
+      "technique": "水墨像素",
+      "techniqueEn": "Wuxia pixel art",
+      "name": "雪渡",
+      "nameEn": "Snow Ferry",
       "category": "pixel",
+      "group": "pixel",
       "palette": [
-        "#E7E3D4",
-        "#243038",
-        "#C13B2B",
-        "#5C8280"
+        "#d7daca",
+        "#aec1bc",
+        "#506971",
+        "#1b2e39",
+        "#c84532"
       ],
-      "motion": "烟雨远山 · 悬崖红亭摇曳灯笼 · 孤舟倒影与落英缤纷",
-      "useCases": "国风故事、历史/武侠科普、诗词意境、东方独立游戏风",
+      "motion": "远舟起伏，檐铃摇动，雪片掠过近处的梅枝",
+      "useCases": "武侠、古风、冬景",
       "seconds": 8
     },
     {
       "id": "hd2d-torchlight",
-      "name": "高清像素光影 HD-2D",
-      "nameEn": "HD-2D Lit Sanctuary",
+      "technique": "像素光影",
+      "techniqueEn": "Cinematic pixels",
+      "name": "余烬圣堂",
+      "nameEn": "Ember Vault",
       "category": "pixel",
+      "group": "pixel",
       "palette": [
-        "#1A141E",
-        "#FF9F1C",
-        "#FFE66D",
-        "#3A86FF"
+        "#090e1e",
+        "#352c47",
+        "#24b4bc",
+        "#ffb05c",
+        "#fc542d"
       ],
-      "motion": "16-Bit 像素石窟叠加现代体积光 · 跳动火把 · 悬浮秘法水晶",
-      "useCases": "史诗/奇幻叙事、知识宝库书单、深度长视频高级转场",
+      "motion": "石门深处透出冷光，火焰和浮灰在前景起伏",
+      "useCases": "奇幻、遗迹、地牢",
       "seconds": 8
     },
     {
       "id": "pixel-space-opera",
-      "name": "像素太空歌剧与星舰",
-      "nameEn": "Pixel Space Opera",
+      "technique": "太空歌剧",
+      "techniqueEn": "Space opera",
+      "name": "环星来信",
+      "nameEn": "Orbits",
       "category": "pixel",
+      "group": "pixel",
       "palette": [
-        "#070614",
-        "#C724B1",
-        "#4CC9F0",
-        "#FFB703"
+        "#090d29",
+        "#49357b",
+        "#668ef3",
+        "#e99881",
+        "#fff9da"
       ],
-      "motion": "三层视差星海 · 像素星云与光环巨行星 · 脉冲推进器巡航",
-      "useCases": "宇宙天文科普、科幻世界观、AI/未来主义视频片头",
+      "motion": "飞船掠过带阴影的行星环，近处星尘拖出流线",
+      "useCases": "太空歌剧、航行、复古科幻",
       "seconds": 8
     },
     {
       "id": "lofi-pixel-cafe",
-      "name": "昭和治愈 Lo-Fi 像素咖啡馆",
-      "nameEn": "Showa Pixel Lo-Fi Cafe",
+      "technique": "低保真像素",
+      "techniqueEn": "Lo-fi pixels",
+      "name": "晚班咖啡",
+      "nameEn": "Last Order",
       "category": "pixel",
+      "group": "pixel",
       "palette": [
-        "#2B1B17",
-        "#FFB347",
-        "#1D2B44",
-        "#6A994E"
+        "#211827",
+        "#52334a",
+        "#ce7446",
+        "#fff2ab",
+        "#535aa1"
       ],
-      "motion": "窗外细雨与暖光街灯 · 咖啡热气袅袅 · 旋转黑胶唱片",
-      "useCases": "播客/电台背景、读书分享、晚间治愈科普、学习陪伴视频",
+      "motion": "窗外雨水滑过楼群，店里的猫摇着尾巴，热气升腾",
+      "useCases": "咖啡馆、雨声、夜读",
       "seconds": 8
     }
   ]

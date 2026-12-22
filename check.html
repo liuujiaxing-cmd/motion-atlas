@@ -1,24 +1,92 @@
-<!doctype html><meta charset="utf-8"><title>Motion Atlas · Frame checks</title>
-<style>body{font:16px/1.6 monospace;max-width:48em;margin:3em auto;padding:0 1em}pre{white-space:pre-wrap}</style>
-<h1>Motion Atlas</h1><pre id="results"></pre>
-<script src="./styles_part1.js"></script>
-<script src="./styles_part2.js"></script>
-<script src="./styles_part3_pixel.js"></script>
-<script src="./styles_part4_pixel_more.js"></script>
-<script src="./atlas.js"></script>
-<script>
-const c = document.createElement('canvas')
-c.width=480
-c.height=270
-const out=document.getElementById('results')
-const styles=MotionAtlas.list()
-let pass=0
-for (const {id} of styles) {
-  const [a,b,r] = [2.5,5.7,2.5].map(t => MotionAtlas.render(c,id,t).toDataURL())
-  const ok=a===r && b!==a
-  if(ok) pass++
-  out.textContent+=(ok?'PASS  ':'FAIL  ')+id+'\n'
-}
-out.textContent+=pass+'/'+styles.length
-document.body.dataset.status=pass===22 && styles.length===22?'pass':'fail'
-</script>
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Motion Atlas · Tests</title>
+  <style>
+    body {
+      max-width: 58em;
+      font: 15px/1.7 monospace;
+      background: #f8f7f2;
+      color: #181816;
+      margin: 5vh auto;
+      padding: 0 4vw;
+    }
+    a {
+      color: inherit;
+    }
+    pre {
+      white-space: pre-wrap;
+    }
+    body[data-status="error"] {
+      color: #af2412;
+    }
+  </style>
+  <a href="index.html">← Motion Atlas</a>
+  <h1>Rendering tests</h1>
+  <p id="result" role="status">Testing…</p>
+  <pre id="log"></pre>
+  <script src="./engine.js"></script>
+  <script src="./plates/print.js"></script>
+  <script src="./plates/light.js"></script>
+  <script src="./plates/design.js"></script>
+  <script src="./plates/cinema.js"></script>
+  <script src="./plates/instruments.js"></script>
+  <script src="./plates/pixel.js"></script>
+  <script src="./atlas.js"></script>
+  <script>
+    (async () => {
+      const { list, render } = MotionAtlas;
+      const L = list(),
+        canvas = document.createElement("canvas"),
+        log = document.querySelector("#log");
+      canvas.width = 384;
+      canvas.height = 216;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const verify = (ok, id) => {
+        if (!ok) throw new Error(id);
+      };
+      function frame(id, t) {
+        render(canvas, id, t);
+        return new Uint32Array(ctx.getImageData(0, 0, 384, 216).data.buffer);
+      }
+      for (const [id, t, code] of [
+        ["?", 0, "UNKNOWN_STYLE"],
+        [L[0].id, 8, "INVALID_TIME"],
+        [L[0].id, -1, "INVALID_TIME"],
+        [L[0].id, NaN, "INVALID_TIME"],
+      ]) {
+        let caught;
+        try {
+          render(canvas, id, t);
+        } catch (e) {
+          caught = e.message;
+        }
+        verify(caught === code, "expected " + code);
+      }
+      for (const [i, s] of L.entries()) {
+        let a = frame(s.id, 2.5),
+          b = frame(s.id, 5.7),
+          d = frame(s.id, 2.5);
+        verify(
+          a.some((p, k) => p !== b[k]),
+          s.id + " static",
+        );
+        verify(
+          a.every((p, k) => p === d[k]),
+          s.id + " inconsistent",
+        );
+        let n = new Set(a).size;
+        verify(n > 1, s.id + " empty");
+        if (s.id === "onebit-dither-noir") verify(n === 2, "expected 2 colors");
+        if (s.id === "gameboy-dmg") verify(n === 4, "expected 4 colors");
+        log.textContent += "✓ " + s.id + " · " + n + " colors\n";
+        document.querySelector("#result").textContent = i + 1 + " / " + L.length + " passed";
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+      document.body.dataset.status = "ready";
+    })().catch((e) => {
+      document.body.dataset.status = "error";
+      document.querySelector("#result").textContent = e.message;
+    });
+  </script>
+</html>
