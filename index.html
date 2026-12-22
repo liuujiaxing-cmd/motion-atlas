@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion Atlas · 22 种代码动效</title>
+  <style>
+    :root {
+      --bg: #0A0B0F;
+      --surface: #12141C;
+      --surface-2: #181B26;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(255, 255, 255, 0.28);
+      --text: #F4F5F7;
+      --muted: #949BA8;
+      --accent: #38BDF8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 40px 32px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+      max-width: 680px;
+      line-height: 1.6;
+    }
+    .header-controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--border-hover); background: #202433; }
+    .btn.primary {
+      background: #F4F5F7;
+      color: #0A0B0F;
+      border-color: #F4F5F7;
+      font-weight: 600;
+    }
+    .btn.primary:hover { background: #FFFFFF; }
+    .btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #7DD3FC;
+    }
+
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 32px 72px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+      header, main { padding-left: 16px; padding-right: 16px; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+    .canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(10, 11, 15, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #E2E8F0;
+    }
+    .card-hover-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(10, 11, 15, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: #FFF;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.2s ease;
+    }
+    .card:hover .card-hover-hint { opacity: 1; transform: translateY(0); }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .card-en {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: #B4BAC6;
+      line-height: 1.55;
+    }
+    .card-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .swatches {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .swatch {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .card-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Fullscreen Cinema Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 7, 11, 0.94);
+      backdrop-filter: blur(18px);
+      display: none;
+      flex-direction: column;
+      padding: 20px 28px;
+      overflow-y: auto;
+    }
+    .modal.open { display: flex; }
+    .modal-bar {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .modal-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .modal-num {
+      font-family: ui-monospace, monospace;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .modal-title { font-size: 22px; font-weight: 700; }
+    .modal-en { font-size: 13px; color: var(--muted); font-family: ui-monospace, monospace; }
+
+    .stage-layout {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .stage-layout { grid-template-columns: 1fr; }
+    }
+    .stage-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stage-canvas-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #000;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+    }
+    .stage-canvas-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .timeline-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .timeline-bar input[type="range"] {
+      flex: 1;
+      min-width: 160px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .timecode {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #CBD5E1;
+      min-width: 96px;
+    }
+
+    .spec-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .spec-block h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .spec-block p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #E2E8F0;
+    }
+    .palette-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .palette-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .palette-chip:hover { border-color: var(--border-hover); }
+    .palette-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.2);
+      flex-shrink: 0;
+    }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #F4F5F7;
+      color: #0A0B0F;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width:640px) {
+      .modal { padding:14px; }
+      .stage-layout,.grid { grid-template-columns: minmax(0,1fr); }
+      .palette-list { grid-template-columns: repeat(auto-fit,minmax(112px,1fr)); }
+      .modal-title-group { gap:6px; }
+      .modal-title { font-size:18px; }
+      .modal-bar .btn { padding:8px 10px; font-size:12px; }
+      .stage-box,.spec-panel { min-width:0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand-eyebrow">Motion Atlas   /   Canvas 2D</div>
+      <h1>22 种代码动效，逐帧看</h1>
+      <p class="subtitle">
+        选择一张卡片，拖动时间轴或复制配色。每段 8 秒，画面由浏览器实时绘制。
+      </p>
+    </div>
+    <div class="header-controls">
+      <button class="btn active" data-filter="all">全部 (22)</button>
+      <button class="btn" data-filter="pixel">👾 像素风专场 (10)</button>
+      <button class="btn" data-filter="classic">电影与设计 (12)</button>
+      <button class="btn" id="toggleAllBtn">⏸ 暂停预览</button>
+      <button class="btn primary" id="openFirstBtn">▶ 剧场浏览</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid" id="galleryGrid"></div>
+  </main>
+
+  <!-- Fullscreen Cinema Modal -->
+  <div class="modal" id="cinemaModal">
+    <div class="modal-bar">
+      <div class="modal-title-group">
+        <span class="modal-num" id="mNum">01</span>
+        <span class="modal-title" id="mTitle">风格名称</span>
+        <span class="modal-en" id="mEn">Style Name</span>
+      </div>
+      <div class="header-controls">
+        <button class="btn" id="prevStyleBtn">← 上一种</button>
+        <button class="btn" id="nextStyleBtn">下一种 →</button>
+        <button class="btn primary" id="exportBtn">⬇ 录制 8 秒样片 (WebM)</button>
+        <button class="btn" id="closeModalBtn">✕ 关闭 (ESC)</button>
+      </div>
+    </div>
+
+    <div class="stage-layout">
+      <div class="stage-box">
+        <div class="stage-canvas-wrap">
+          <canvas id="stageCanvas" width="1280" height="720"></canvas>
+        </div>
+        <div class="timeline-bar">
+          <button class="btn" id="stagePlayBtn">⏸ 暂停</button>
+          <input type="range" id="scrubber" min="0" max="8" step="0.01" value="0" />
+          <span class="timecode" id="timecode">0.00s / 8.00s</span>
+          <button class="btn" id="speedBtn">1.0×</button>
+        </div>
+      </div>
+
+      <aside class="spec-panel">
+        <div class="spec-block">
+          <h3>美学定位</h3>
+          <p id="mDesc"></p>
+        </div>
+        <div class="spec-block">
+          <h3>核心配色（点击复制 Hex）</h3>
+          <div class="palette-list" id="mPalette"></div>
+        </div>
+        <div class="spec-block">
+          <h3>动效特征</h3>
+          <p id="mMotion"></p>
+        </div>
+        <div class="spec-block">
+          <h3>推荐技术栈</h3>
+          <p id="mStack"></p>
+        </div>
+        <div class="spec-block">
+          <h3>最适合的视频题材</h3>
+          <p id="mBestFor"></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script src="./styles_part1.js"></script>
+  <script src="./styles_part2.js"></script>
+  <script src="./styles_part3_pixel.js"></script>
+  <script src="./styles_part4_pixel_more.js"></script>
+  <script src="./atlas.js"></script>
+  <script>
+    const ALL_STYLES = [
+      ...window.STYLES_PART1,
+      ...window.STYLES_PART2,
+      ...window.STYLES_PART3_PIXEL,
+      ...window.STYLES_PART4_PIXEL_MORE
+    ];
+    const DURATION = 8.0;
+
+    // Compatibility with frame capture scripts.
+    window.DUR = DURATION;
+    window.READY = true;
+
+    const grid = document.getElementById('galleryGrid');
+    const cardCanvases = [];
+
+    // Build gallery cards
+    ALL_STYLES.forEach((style, index) => {
+      const isPixel = style.category === 'pixel';
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.category = isPixel ? 'pixel' : 'classic';
+      card.innerHTML = `
+        <div class="canvas-wrap">
+          <canvas width="640" height="360"></canvas>
+          <span class="card-badge">${style.num} · ${style.tag}</span>
+          <span class="card-hover-hint">点击全屏剧场预览 ↗</span>
+        </div>
+        <div class="card-body">
+          <div class="card-top">
+            <h2 class="card-title">${style.name}</h2>
+            <span class="card-en">${style.enName}</span>
+          </div>
+          <p class="card-desc">${style.desc}</p>
+          <div class="card-footer">
+            <div class="swatches">
+              ${style.palette.map(c => `<span class="swatch" style="background:${c}" title="${c}"></span>`).join('')}
+            </div>
+            <span class="card-tag">${isPixel ? "Pixel" : "Canvas 2D"}</span>
+          </div>
+        </div>
+      `;
+      const canvas = card.querySelector('canvas');
+      cardCanvases.push({ style, card, canvas, ctx: canvas.getContext('2d') });
+      card.tabIndex = 0;
+      card.setAttribute('role','button');
+      card.setAttribute('aria-label', style.name);
+      card.addEventListener('keydown', e => {
+        if (!modalOpen && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault(); e.stopPropagation(); openModal(index);
+        }
+      });
+      card.addEventListener('click', () => openModal(index));
+      grid.appendChild(card);
+    });
+
+    // Category filter buttons (All / Pixel / Classic)
+    let currentFilter = 'all';
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+        cardCanvases.forEach(({ card }) => {
+          const show = currentFilter === 'all' || card.dataset.category === currentFilter;
+          card.style.display = show ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // Toast notification
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+    }
+
+    // Animation loop state
+    let gridPlaying = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!gridPlaying) document.getElementById('toggleAllBtn').textContent = '▶ 恢复预览';
+    let gridTime = 2.5;
+    let lastTs = performance.now();
+
+    // Cinema modal state
+    const modal = document.getElementById('cinemaModal');
+    const stageCanvas = document.getElementById('stageCanvas');
+    const stageCtx = stageCanvas.getContext('2d');
+    const scrubber = document.getElementById('scrubber');
+    const timecode = document.getElementById('timecode');
+    const stagePlayBtn = document.getElementById('stagePlayBtn');
+    const speedBtn = document.getElementById('speedBtn');
+    const exportBtn = document.getElementById('exportBtn');
+
+    let modalOpen = false;
+    let activeIdx = 0;
+    let stagePlaying = true;
+    let stageTime = 0;
+    let speed = 1.0;
+    const speeds = [0.5, 1.0, 1.5];
+
+    function updateModalMeta(style) {
+      document.getElementById('mNum').textContent = style.num;
+      document.getElementById('mTitle').textContent = style.name;
+      document.getElementById('mEn').textContent = style.enName;
+      document.getElementById('mDesc').textContent = style.desc;
+      document.getElementById('mMotion').textContent = style.motion;
+      document.getElementById('mStack').textContent = style.stack;
+      document.getElementById('mBestFor').textContent = style.bestFor;
+
+      const pal = document.getElementById('mPalette');
+      pal.innerHTML = '';
+      style.palette.forEach(hex => {
+        const chip = document.createElement('button');
+        chip.className = 'palette-chip';
+        chip.innerHTML = `<span class="palette-dot" style="background:${hex}"></span><span>${hex}</span>`;
+        chip.onclick = () => {
+          if (!navigator.clipboard) return showToast(hex);
+          navigator.clipboard.writeText(hex).then(() => showToast('已复制 ' + hex), () => showToast(hex));
+        };
+        pal.appendChild(chip);
+      });
+
+      // Expose global render(t) for active style
+      window.render = (t) => style.render(stageCtx, stageCanvas.width, stageCanvas.height, t);
+    }
+
+    function openModal(idx) {
+      if (isExporting) return;
+      activeIdx = (idx + ALL_STYLES.length) % ALL_STYLES.length;
+      stageTime = 0;
+      stagePlaying = true;
+      stagePlayBtn.textContent = '⏸ 暂停';
+      updateModalMeta(ALL_STYLES[activeIdx]);
+      modalOpen = true;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      if (isExporting) return;
+      modalOpen = false;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeModalBtn').onclick = closeModal;
+    document.getElementById('prevStyleBtn').onclick = () => openModal(activeIdx - 1);
+    document.getElementById('nextStyleBtn').onclick = () => openModal(activeIdx + 1);
+    document.getElementById('openFirstBtn').onclick = () => openModal(currentFilter === 'pixel' ? 12 : 0);
+
+    document.getElementById('toggleAllBtn').onclick = (e) => {
+      gridPlaying = !gridPlaying;
+      e.target.textContent = gridPlaying ? '⏸ 暂停预览' : '▶ 恢复预览';
+    };
+
+    stagePlayBtn.onclick = () => {
+      stagePlaying = !stagePlaying;
+      stagePlayBtn.textContent = stagePlaying ? '⏸ 暂停' : '▶ 播放';
+    };
+
+    speedBtn.onclick = () => {
+      const next = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
+      speed = next;
+      speedBtn.textContent = `${speed.toFixed(1)}×`;
+    };
+
+    scrubber.oninput = (e) => {
+      stageTime = parseFloat(e.target.value);
+      stagePlaying = false;
+      stagePlayBtn.textContent = '▶ 播放';
+    };
+
+    // Keyboard shortcuts inside Cinema Modal
+    window.addEventListener('keydown', (e) => {
+      if (!modalOpen) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowRight') openModal(activeIdx + 1);
+      else if (e.key === 'ArrowLeft') openModal(activeIdx - 1);
+      else if (e.key === ' ') {
+        e.preventDefault();
+        stagePlayBtn.click();
+      }
+    });
+
+    // Built-in 8-second WebM video exporter using MediaRecorder
+    let isExporting = false;
+    exportBtn.onclick = async () => {
+      if (isExporting) return;
+      if (typeof MediaRecorder === 'undefined' || !stageCanvas.captureStream || !MediaRecorder.isTypeSupported('video/webm')) {
+        showToast('当前浏览器不支持内置录制，请使用 Chrome/Edge');
+        return;
+      }
+      isExporting = true;
+      const style = ALL_STYLES[activeIdx];
+      const prevPlaying = stagePlaying;
+      stagePlaying = false;
+      exportBtn.textContent = '⏺ 正在录制 8 秒样片...';
+
+      let stream;
+      try {
+      stream = stageCanvas.captureStream(60);
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+        ? 'video/webm;codecs=vp9'
+        : 'video/webm';
+      const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000 });
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+      const done = new Promise(resolve => { recorder.onstop = resolve; });
+      recorder.start();
+
+      const start = performance.now();
+      await new Promise(resolve => {
+        function step(now) {
+          const elapsed = (now - start) / 1000;
+          if (elapsed >= DURATION) {
+            style.render(stageCtx, stageCanvas.width, stageCanvas.height, DURATION);
+            resolve();
+            return;
+          }
+          stageTime = elapsed;
+          scrubber.value = stageTime.toFixed(2);
+          timecode.textContent = `${stageTime.toFixed(2)}s / ${DURATION.toFixed(2)}s`;
+          style.render(stageCtx, stageCanvas.width, stageCanvas.height, stageTime);
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+
+      recorder.stop();
+      await done;
+
+      const blob = new Blob(chunks, { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${style.num}_${style.id}_8s.webm`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+
+      showToast(`已导出 ${style.num}_${style.id}_8s.webm`);
+      } catch {
+        showToast('此浏览器未能录制 WebM');
+      } finally {
+        stream?.getTracks().forEach(track => track.stop());
+        exportBtn.textContent = '⬇ 录制 8 秒样片 (WebM)';
+        stagePlaying = prevPlaying;
+        isExporting = false;
+      }
+    };
+
+    function followLink() {
+      const linked = ALL_STYLES.findIndex(style => style.id === location.hash.slice(1));
+      if (linked >= 0) openModal(linked);
+      else if (modalOpen) closeModal();
+    }
+    followLink();
+    window.addEventListener('hashchange', followLink);
+    // Main render loop
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+
+      if (modalOpen && !isExporting) {
+        if (stagePlaying) {
+          stageTime = (stageTime + dt * speed) % DURATION;
+          scrubber.value = stageTime.toFixed(2);
+        }
+        timecode.textContent = `${stageTime.toFixed(2)}s / ${DURATION.toFixed(2)}s`;
+        ALL_STYLES[activeIdx].render(stageCtx, stageCanvas.width, stageCanvas.height, stageTime);
+      } else if (!modalOpen) {
+        if (gridPlaying) {
+          gridTime = (gridTime + dt) % DURATION;
+        }
+        cardCanvases.forEach(({ style, card, canvas, ctx }, idx) => {
+          if (card.style.display === 'none') return;
+          const bounds = card.getBoundingClientRect();
+          if (bounds.bottom < -80 || bounds.top > innerHeight + 80) return;
+          const localT = (gridTime + idx * 0.45) % DURATION;
+          style.render(ctx, canvas.width, canvas.height, localT);
+        });
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

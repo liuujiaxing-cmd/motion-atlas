@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Atlas · Frame</title>
+<style>body{margin:0;background:#0b0d12;color:white;display:grid;min-height:100vh;place-items:center;font:18px monospace}canvas{display:block;width:min(100vw,177.77778vh);height:auto}canvas[hidden]{display:none}</style>
+<canvas width="1280" height="720" id="frame"></canvas>
+<script src="./styles_part1.js"></script>
+<script src="./styles_part2.js"></script>
+<script src="./styles_part3_pixel.js"></script>
+<script src="./styles_part4_pixel_more.js"></script>
+<script src="./atlas.js"></script>
+<script>
+  const args = new URLSearchParams(location.search)
+  const canvas = document.getElementById('frame')
+  const id = args.get('id') ?? 'wuxia-pixel-ink'
+  const time = args.get('t') ?? '2.5'
+  try {
+    if (!time.trim()) throw new RangeError('INVALID_TIME')
+    MotionAtlas.render(canvas, id, Number(time))
+    canvas.setAttribute('aria-label', id + ' at ' + time + 's')
+    document.body.dataset.status = 'ready'
+  } catch (e) {
+    canvas.hidden = true
+    document.body.dataset.status = 'error'
+    document.body.append(e.message)
+  }
+</script>
+</html>

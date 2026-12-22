@@ -1,0 +1,335 @@
+{
+  "version": 1,
+  "styles": [
+    {
+      "id": "swiss-kinetic",
+      "name": "瑞士网格与动态排版",
+      "nameEn": "Swiss Kinetic Editorial",
+      "category": "classic",
+      "palette": [
+        "#F4F1EA",
+        "#111111",
+        "#E63926",
+        "#8C887E"
+      ],
+      "motion": "强阻尼弹性切入 · 遮罩推拉 · 12列网格节拍",
+      "useCases": "产品发布片、深度数据洞察、年度报告、观点输出",
+      "seconds": 8
+    },
+    {
+      "id": "ink-wash",
+      "name": "宣纸水墨与留白",
+      "nameEn": "Ink Wash & Xuan Paper",
+      "category": "classic",
+      "palette": [
+        "#F3EDE0",
+        "#1C1F22",
+        "#5A656B",
+        "#B83227"
+      ],
+      "motion": "墨滴晕染扩散 · 远山视差缓移 · 朱砂印章落款",
+      "useCases": "人文历史、哲学思辨、东方故事、纪录片章节片头",
+      "seconds": 8
+    },
+    {
+      "id": "liquid-glass",
+      "name": "液态玻璃与虹彩光学",
+      "nameEn": "Liquid Glass & Iridescence",
+      "category": "classic",
+      "palette": [
+        "#070A14",
+        "#3B82F6",
+        "#A855F7",
+        "#67E8F9"
+      ],
+      "motion": "流体色散渐变 · 玻璃边缘扫光 · 物理弹簧浮沉",
+      "useCases": "AI 产品发布、高端软件演示、科技品牌形象片",
+      "seconds": 8
+    },
+    {
+      "id": "risograph-collage",
+      "name": "孔版印刷与暖纸拼贴",
+      "nameEn": "Risograph Print & Collage",
+      "category": "classic",
+      "palette": [
+        "#FAF3E0",
+        "#FF5A5F",
+        "#1E4DD8",
+        "#F4B942"
+      ],
+      "motion": "套色错位 · 12fps 定格抖动 · 剪纸弹性弹出",
+      "useCases": "趣味科普、人文轻知识、播客切片、生活美学短片",
+      "seconds": 8
+    },
+    {
+      "id": "bauhaus",
+      "name": "包豪斯构成主义",
+      "nameEn": "Bauhaus Constructivist",
+      "category": "classic",
+      "palette": [
+        "#EDE6D6",
+        "#D93829",
+        "#1D4E89",
+        "#EAB308"
+      ],
+      "motion": "三原色几何咬合 · 45°斜轴锁位 · 强节奏机械感",
+      "useCases": "设计史、建筑/艺术科普、品牌宣言、强节奏卡点片",
+      "seconds": 8
+    },
+    {
+      "id": "retro-mac",
+      "name": "复古麦金塔桌面",
+      "nameEn": "Retro Macintosh OS 1984",
+      "category": "classic",
+      "palette": [
+        "#D8D4C8",
+        "#141414",
+        "#FFFFFF",
+        "#4A6FA5"
+      ],
+      "motion": "多窗口阶梯弹出 · 线框地球旋转 · 光标点击交互",
+      "useCases": "计算机史、编程/黑客文化、AI 进化史、怀旧产品致敬",
+      "seconds": 8
+    },
+    {
+      "id": "celestial-brass",
+      "name": "古典星图与黄铜仪",
+      "nameEn": "Celestial Brass & Star Atlas",
+      "category": "classic",
+      "palette": [
+        "#0B132B",
+        "#D4AF37",
+        "#EFE6D5",
+        "#3A506B"
+      ],
+      "motion": "嵌套星盘刻度缓旋 · 行星轨道巡航 · 星座连线点亮",
+      "useCases": "天文物理、数学史、宏大科学叙事、高级科普章节片头",
+      "seconds": 8
+    },
+    {
+      "id": "phosphor-oscilloscope",
+      "name": "赛博示波器与磷光矢量",
+      "nameEn": "Phosphor CRT Oscilloscope",
+      "category": "classic",
+      "palette": [
+        "#040B08",
+        "#39FF88",
+        "#D8FFE8",
+        "#14532D"
+      ],
+      "motion": "李萨如谐波变形 · 磷光余晖扫频 · 实时频谱读数",
+      "useCases": "信号处理、声学/电子工程、硬核数学演示、电子乐 MV",
+      "seconds": 8
+    },
+    {
+      "id": "ukiyoe-woodblock",
+      "name": "浮世绘波浪与木刻版画",
+      "nameEn": "Ukiyo-e Woodblock Print",
+      "category": "classic",
+      "palette": [
+        "#EFE3C8",
+        "#1B3B5F",
+        "#C84B31",
+        "#6E9A94"
+      ],
+      "motion": "多层次海浪律动 · 旭日渐升 · 印章题签",
+      "useCases": "文化故事、地理旅行、诗意短片、高辨识度艺术转场",
+      "seconds": 8
+    },
+    {
+      "id": "isometric-blueprint",
+      "name": "建筑蓝图与等轴测工程",
+      "nameEn": "Isometric Blueprint CAD",
+      "category": "classic",
+      "palette": [
+        "#0D2B52",
+        "#38BDF8",
+        "#F0F9FF",
+        "#F59E0B"
+      ],
+      "motion": "等轴测体块逐层拔起 · 尺寸标注动态绘制 · 截面扫描",
+      "useCases": "系统架构讲解、机械/工程原理、医学结构拆解、工业设计",
+      "seconds": 8
+    },
+    {
+      "id": "noir-cinema",
+      "name": "极简胶片电影与黑金暗房",
+      "nameEn": "35mm Noir Cinema",
+      "category": "classic",
+      "palette": [
+        "#09090B",
+        "#F5E6CC",
+        "#D97706",
+        "#27272A"
+      ],
+      "motion": "2.39:1 宽银幕 · 百叶窗光束扫过 · 变形宽银幕炫光",
+      "useCases": "人物传记、深度访谈开场、情绪叙事、电影感科普片头",
+      "seconds": 8
+    },
+    {
+      "id": "bioluminescent-flow",
+      "name": "暗夜生物发光与粒子场",
+      "nameEn": "Bioluminescent Flow Field",
+      "category": "classic",
+      "palette": [
+        "#040712",
+        "#00F0FF",
+        "#FF2E93",
+        "#FFD166"
+      ],
+      "motion": "确定性涡旋流场 · 荧光拖尾粒子 · 数学公式悬浮卡",
+      "useCases": "数学/物理科普（《看得见的 XXX》2.0 升级版）、神经网络与复杂系统",
+      "seconds": 8
+    },
+    {
+      "id": "cyberpunk-pixel-rain",
+      "name": "霓虹雨夜像素赛博",
+      "nameEn": "Cyberpunk Pixel Rain",
+      "category": "pixel",
+      "palette": [
+        "#0D0E21",
+        "#FF2A85",
+        "#00F0FF",
+        "#FFB703"
+      ],
+      "motion": "斜向像素雨丝 · 高架悬浮列车 · 霓虹招牌频闪与水面倒影",
+      "useCases": "科幻/AI 世界观故事、城市夜话、Lo-Fi 音乐 MV、赛博科普",
+      "seconds": 8
+    },
+    {
+      "id": "gameboy-dmg",
+      "name": "掌机四色绿屏 Game Boy",
+      "nameEn": "Game Boy DMG-01 4-Color",
+      "category": "pixel",
+      "palette": [
+        "#9BBC0F",
+        "#8BAC0F",
+        "#306230",
+        "#0F380F"
+      ],
+      "motion": "四色经典调色盘 · 英雄四帧步行循环 · RPG 打字机对话框",
+      "useCases": "游戏史、趣味互动科普、极客 Vlog 转场、怀旧叙事",
+      "seconds": 8
+    },
+    {
+      "id": "cozy-pixel-sunset",
+      "name": "治愈系 16-Bit 像素黄昏",
+      "nameEn": "Cozy 16-Bit Sunset Meadow",
+      "category": "pixel",
+      "palette": [
+        "#FF7B54",
+        "#FFD56B",
+        "#3B2C59",
+        "#2D6A4F"
+      ],
+      "motion": "抖动晚霞云海 · 山丘风车缓转 · 暖窗炊烟与萤火虫",
+      "useCases": "治愈系叙事、生活/旅行短片、Lo-Fi 陪伴视频、温暖故事片头",
+      "seconds": 8
+    },
+    {
+      "id": "iso-pixel-city",
+      "name": "等轴测像素微缩城市",
+      "nameEn": "Isometric Pixel Diorama",
+      "category": "pixel",
+      "palette": [
+        "#1B2234",
+        "#E07A5F",
+        "#64DFDF",
+        "#F4F1DE"
+      ],
+      "motion": "悬浮像素岛屿 · 等轴测建筑群 · 发光全息塔与像素无人机",
+      "useCases": "城市/经济科普、系统架构全景、产品生态演示、创意片头",
+      "seconds": 8
+    },
+    {
+      "id": "onebit-dither-noir",
+      "name": "1-Bit 黑白抖动像素",
+      "nameEn": "1-Bit Dither Noir",
+      "category": "pixel",
+      "palette": [
+        "#EAE6DA",
+        "#15141A",
+        "#8F8C84",
+        "#383640"
+      ],
+      "motion": "纯黑白二值光影 · 旋转灯塔光束 · 海浪与悬崖剪影",
+      "useCases": "悬疑推理、历史事件复盘、暗黑哲学、高格调黑白叙事",
+      "seconds": 8
+    },
+    {
+      "id": "synthwave-outrun-pixel",
+      "name": "蒸汽波落日公路像素",
+      "nameEn": "Outrun Synthwave Pixel",
+      "category": "pixel",
+      "palette": [
+        "#120428",
+        "#FF007F",
+        "#00F0FF",
+        "#FF6B00"
+      ],
+      "motion": "伪3D激光网格飞驰 · 切片落日 · 复古跑车霓虹尾灯",
+      "useCases": "电子音乐 MV、科技年度盘点、强节奏卡点开场、复古未来",
+      "seconds": 8
+    },
+    {
+      "id": "wuxia-pixel-ink",
+      "name": "东方像素水墨江湖",
+      "nameEn": "Eastern Wuxia Pixel Ink",
+      "category": "pixel",
+      "palette": [
+        "#E7E3D4",
+        "#243038",
+        "#C13B2B",
+        "#5C8280"
+      ],
+      "motion": "烟雨远山 · 悬崖红亭摇曳灯笼 · 孤舟倒影与落英缤纷",
+      "useCases": "国风故事、历史/武侠科普、诗词意境、东方独立游戏风",
+      "seconds": 8
+    },
+    {
+      "id": "hd2d-torchlight",
+      "name": "高清像素光影 HD-2D",
+      "nameEn": "HD-2D Lit Sanctuary",
+      "category": "pixel",
+      "palette": [
+        "#1A141E",
+        "#FF9F1C",
+        "#FFE66D",
+        "#3A86FF"
+      ],
+      "motion": "16-Bit 像素石窟叠加现代体积光 · 跳动火把 · 悬浮秘法水晶",
+      "useCases": "史诗/奇幻叙事、知识宝库书单、深度长视频高级转场",
+      "seconds": 8
+    },
+    {
+      "id": "pixel-space-opera",
+      "name": "像素太空歌剧与星舰",
+      "nameEn": "Pixel Space Opera",
+      "category": "pixel",
+      "palette": [
+        "#070614",
+        "#C724B1",
+        "#4CC9F0",
+        "#FFB703"
+      ],
+      "motion": "三层视差星海 · 像素星云与光环巨行星 · 脉冲推进器巡航",
+      "useCases": "宇宙天文科普、科幻世界观、AI/未来主义视频片头",
+      "seconds": 8
+    },
+    {
+      "id": "lofi-pixel-cafe",
+      "name": "昭和治愈 Lo-Fi 像素咖啡馆",
+      "nameEn": "Showa Pixel Lo-Fi Cafe",
+      "category": "pixel",
+      "palette": [
+        "#2B1B17",
+        "#FFB347",
+        "#1D2B44",
+        "#6A994E"
+      ],
+      "motion": "窗外细雨与暖光街灯 · 咖啡热气袅袅 · 旋转黑胶唱片",
+      "useCases": "播客/电台背景、读书分享、晚间治愈科普、学习陪伴视频",
+      "seconds": 8
+    }
+  ]
+}

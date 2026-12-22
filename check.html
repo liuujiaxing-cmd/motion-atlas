@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Motion Atlas · Frame checks</title>
+<style>body{font:16px/1.6 monospace;max-width:48em;margin:3em auto;padding:0 1em}pre{white-space:pre-wrap}</style>
+<h1>Motion Atlas</h1><pre id="results"></pre>
+<script src="./styles_part1.js"></script>
+<script src="./styles_part2.js"></script>
+<script src="./styles_part3_pixel.js"></script>
+<script src="./styles_part4_pixel_more.js"></script>
+<script src="./atlas.js"></script>
+<script>
+const c = document.createElement('canvas')
+c.width=480
+c.height=270
+const out=document.getElementById('results')
+const styles=MotionAtlas.list()
+let pass=0
+for (const {id} of styles) {
+  const [a,b,r] = [2.5,5.7,2.5].map(t => MotionAtlas.render(c,id,t).toDataURL())
+  const ok=a===r && b!==a
+  if(ok) pass++
+  out.textContent+=(ok?'PASS  ':'FAIL  ')+id+'\n'
+}
+out.textContent+=pass+'/'+styles.length
+document.body.dataset.status=pass===22 && styles.length===22?'pass':'fail'
+</script>
