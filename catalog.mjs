@@ -59,6 +59,16 @@ for (const page of ["frame", "check", "archive", "index"]) {
 }
 if (process.argv[2] === "--check") {
   assert.deepEqual(JSON.parse(read("catalog.json")), data);
+  const { films } = JSON.parse(read("films.json"));
+  const embedded = read("index.html").match(/id="selection">(.+?)<\/script>/);
+  assert.deepEqual(JSON.parse(embedded[1]),films, "Keep the offline manifest in sync with films.json");
+  assert.equal(new Set(films.map(f => f.id)).size, films.length);
+  for (const f of films) {
+    assert.equal(f.frames, f.fps * f.durationSeconds);
+    for (const file of [f.file, f.poster]) assert.ok(readFileSync(new URL(file, import.meta.url)).length);
+    assert.ok(f.chapters.every((c,i) => c.seconds < f.durationSeconds && (!i || c.seconds > f.chapters[i-1].seconds)));
+  }
+  console.log(films.length+" films verified.");
   console.log(
     styles.length + " entries, " + legacy.length + " legacy IDs, " + groups.length + " groups verified.",
   );

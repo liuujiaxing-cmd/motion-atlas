@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一灯过涧 · Motion Atlas</title>
-<meta name="description" content="一盏行灯，照出一座山的高度。Motion Atlas 精选动态影像，附观看笔记、源代码与机器可读目录。">
-<meta property="og:image" content="https://liuujiaxing-cmd.github.io/motion-atlas/films/lantern/poster.jpg">
+<title>回翎 · Motion Atlas</title>
+<meta name="description" content="从《一灯过涧》到《回翎》。Motion Atlas 精选动态影像，附观看笔记、源代码与机器可读目录。">
+<meta property="og:image" content="https://liuujiaxing-cmd.github.io/motion-atlas/films/crane/poster.jpg">
 <link rel="alternate" type="application/json" href="films.json" title="Selected films">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle fill='%23eeac6d' cx='32' cy='32' r='24'/%3E%3C/svg%3E">
 <style>
@@ -37,25 +37,40 @@ footer div{margin-top:9px;display:flex;gap:25px}
 @media(max-width:740px){header{height:62px}header strong{font-size:17px;gap:8px}nav{gap:16px;font-size:13px}header svg{width:23px}nav>a:last-child{display:none}
 main{display:flex;flex-direction:column;align-items:center;gap:30px;margin:22px auto 60px;width:90%}
 video{height:auto;max-width:none;width:min(90vw,43svh)}article{width:min(100%,460px)}h1{font-size:48px}}
+
+.reel{width:min(92%,1440px);margin:0 auto;display:flex;gap:36px;justify-content:center;color:var(--soft);font-size:15px}
+.reel a{padding:14px 0 11px;border-bottom:1px solid transparent}
+.reel i{font:12px Menlo,monospace;margin-right:10px;color:var(--soft)}
+.reel a[aria-current]{border-color:var(--amber);color:var(--ink)}
+.reel a[aria-current] i{color:var(--amber)}
+main{margin:3vh auto 6vh}
+video{height:clamp(510px,75vh,1070px)}
+main.wide{max-width:min(92%,1540px);gap:clamp(32px,4vw,80px);grid-template-columns:minmax(0,1fr) minmax(289px,27%);min-height:71vh}
+main.wide video{width:100%;height:auto;max-height:77vh;max-width:none;aspect-ratio:8/5}
+main.wide .screen{width:100%}
+@media(max-width:925px){
+main.wide{display:flex;align-items:center;flex-direction:column;min-height:auto}
+main.wide article{width:min(100%,600px)}
+main.wide h1{font-size:48px}
+main.wide video{width:100%;height:auto}
+}
+@media(max-width:740px){video{height:auto}.reel{gap:26px}main{margin-top:16px}.reel a{padding:11px 0 8px}}
 </style>
 </head>
 <body>
 <header><strong><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="15" r="11.6" stroke-width="6" stroke-dasharray="2 4.074"/><circle cx="15" cy="15" r="2" fill="currentColor"/></svg>Motion Atlas</strong><nav><a href="archive.html">早期习作</a><a href="films.json">作品目录</a><a href="https://github.com/liuujiaxing-cmd/motion-atlas">GitHub ↗</a></nav></header>
+<div class="reel" role="navigation" aria-label="精选影片"><a href="#lantern"><i>001</i>一灯过涧</a><a href="#crane"><i>002</i>回翎</a></div>
 <main>
 <div class="screen">
-<video id="film" controls playsinline preload="metadata" poster="films/lantern/poster.jpg" src="films/lantern/lantern.mp4" aria-label="一灯过涧，23 秒有声短片"></video>
+<video id="film" controls playsinline preload="metadata"></video>
 <button type="button" class="play" aria-label="播放短片" hidden><svg viewBox="0 0 20 20"><path d="M4 2L18 10L4 18Z" fill="currentColor"/></svg></button>
 </div>
-<article>
-<div class="kicker">FILM 01　 /　尺度与显隐　 ·　23″</div>
-<h1>一灯过涧</h1><small>A Lantern over the Ravine</small>
-<p>起初只有绢上的细纹。灯从岩后转出，蹄声由远而近。再抬眼时，刚才的纹路有了山的高度。</p>
-<button type="button" class="scene" data-at="0"><time>00:00</time>绢面</button>
-<button type="button" class="scene" data-at="3"><time>00:03</time>灯出石间</button>
-<button type="button" class="scene" data-at="10"><time>00:10</time>过桥，群鸟起</button>
-<button type="button" class="scene" data-at="17"><time>00:17</time>灯隐，山留</button>
-<footer>山石与林木取材于范宽<a href="https://commons.wikimedia.org/wiki/File:Fan_Kuan_-_Travelers_Among_Mountains_and_Streams_-_Google_Art_Project.jpg">《谿山行旅图》</a>，台北故宫博物院藏。<div><a download href="films/lantern/lantern.mp4">下载影片</a><a href="https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/lantern">制作与源码 ↗</a><a href="catalog.json">习作 API</a></div></footer>
+<article aria-live="polite"><div class="kicker"></div>
+<h1></h1><small></small><p></p>
+<div id="chapters"></div>
+<footer><span id="credit"></span><div><a download id="download">下载影片</a><a id="source">制作与源码 ↗</a><a href="catalog.json">习作 API</a></div></footer>
 </article></main>
+<noscript><a href="films/lantern/lantern.mp4">一灯过涧</a>　<a href="films/crane/crane.mp4">回翎</a></noscript>
 <script src="./engine.js"></script>
 <script src="./plates/print.js"></script>
 <script src="./plates/light.js"></script>
@@ -64,18 +79,64 @@ video{height:auto;max-width:none;width:min(90vw,43svh)}article{width:min(100%,46
 <script src="./plates/instruments.js"></script>
 <script src="./plates/pixel.js"></script>
 <script src="./atlas.js"></script>
+<script type="application/json" id="selection">[{"id":"lantern","title":"一灯过涧","titleEn":"A Lantern over the Ravine","theme":"尺度与显隐","themeEn":"Scale and revelation","description":"一盏灯引出过桥的行旅，绢纹随之显出山体的尺度。","descriptionEn":"A traveler carrying a lantern crosses a bridge as a monumental mountain resolves out of woven silk.","techniques":["articulated walk cycles","height-dependent fog","dynamic lighting","procedural sound"],"file":"films/lantern/lantern.mp4","poster":"films/lantern/poster.jpg","source":"https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/lantern","durationSeconds":23,"fps":24,"frames":552,"width":720,"height":1280,"audio":"AAC stereo, no dialogue","chapters":[{"seconds":0,"name":"绢面"},{"seconds":3,"name":"灯出石间"},{"seconds":10,"name":"过桥，群鸟起"},{"seconds":17,"name":"灯隐，山留"}],"inspiration":{"artist":"范宽","work":"谿山行旅图","collection":"台北故宫博物院","imageSource":"https://commons.wikimedia.org/wiki/File:Fan_Kuan_-_Travelers_Among_Mountains_and_Streams_-_Google_Art_Project.jpg"},"number":"001","watch":"https://liuujiaxing-cmd.github.io/motion-atlas/#lantern"},{"id":"crane","number":"002","title":"回翎","titleEn":"The Returning Wing","theme":"时间与痕迹","themeEn":"Time and afterimages","description":"白鹤腾起，银蓝色的翼迹留在半空。等它落地回望，七秒前的自己还站在水的另一边。","descriptionEn":"A crane turns in the air. Across the water, a golden figure repeats the movement it made seven seconds earlier.","techniques":["procedural 3D animation","articulated wings","temporal compositing","procedural sound"],"file":"films/crane/crane.mp4","poster":"films/crane/poster.jpg","watch":"https://liuujiaxing-cmd.github.io/motion-atlas/#crane","source":"https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/crane","durationSeconds":22,"fps":24,"frames":528,"width":1280,"height":800,"audio":"AAC stereo, no dialogue","chapters":[{"seconds":0,"name":"临水"},{"seconds":6,"name":"腾起，蓝色翼迹"},{"seconds":11,"name":"与七秒前相遇"},{"seconds":14,"name":"金影散，白鹤回身"}]}]</script>
 <script>
-const film=document.querySelector('video'), play=document.querySelector('.play'), cues=[...document.querySelectorAll('.scene')];
-function legacy(){
- const id=location.hash.slice(1);
- if(id==='collection'||MotionAtlas.list().some(s=>s.id===id))location.replace('./archive.html'+location.search+location.hash);
+const $ = selector => document.querySelector(selector)
+const films=JSON.parse($('#selection').textContent), film=$('#film'), play=$('.play')
+let cues=[]
+function start(){
+  play.hidden=true
+  film.play().catch(()=>{ play.hidden=false })
 }
-legacy(); addEventListener('hashchange',legacy);
-function start(){film.controls=true;play.hidden=true;film.play().catch(()=>{film.controls=true})}
-play.hidden=false;play.onclick=start;
-film.addEventListener('playing',()=>{play.hidden=true});
-film.addEventListener('ended',()=>{play.hidden=false});
-for (const cue of cues)cue.onclick=()=>{film.currentTime=+cue.dataset.at;start()};
-film.addEventListener('timeupdate',()=>{for(const [i,e] of cues.entries())e.setAttribute('aria-current',String(film.currentTime>=+e.dataset.at && (!cues[i+1]||film.currentTime<+cues[i+1].dataset.at)))});
+function show(){
+  const id=location.hash.slice(1)
+  if (id==='collection'||MotionAtlas.list().some(s=>s.id===id)) {
+    location.replace('./archive.html'+location.search+location.hash)
+    return
+  }
+  const f=films.find(item=>item.id===id)||films[films.length-1]
+  document.title=f.title+' · Motion Atlas'
+  for(const a of document.querySelectorAll('.reel a')){
+    if(a.hash==='#'+f.id)a.setAttribute('aria-current','page')
+    else a.removeAttribute('aria-current')
+  }
+  $('main').classList.toggle('wide',f.width>f.height)
+  film.pause()
+  film.poster=f.poster
+  film.src=f.file
+  film.setAttribute('aria-label',f.title+'，'+f.durationSeconds+' 秒有声短片')
+  play.hidden=false
+  $('.kicker').textContent='FILM '+f.number+'　 /　'+f.theme+'　 ·　'+f.durationSeconds+'″'
+  $('h1').textContent=f.title
+  $('small').textContent=f.titleEn
+  $('article p').textContent=f.description
+  cues=f.chapters.map(({seconds,name})=>{
+    const b=document.createElement('button'),time=document.createElement('time')
+    b.className='scene'
+    b.dataset.at=seconds
+    time.textContent='00:'+String(seconds).padStart(2,'0')
+    b.append(time,name)
+    b.onclick=()=>{film.currentTime=seconds;start()}
+    return b
+  })
+  $('#chapters').replaceChildren(...cues)
+  const credit=$('#credit')
+  if(f.inspiration){
+    const a=document.createElement('a')
+    a.href=f.inspiration.imageSource
+    a.textContent='《'+f.inspiration.work+'》'
+    credit.replaceChildren('山石与林木取材于'+f.inspiration.artist,a,'，'+f.inspiration.collection+'藏。')
+  }else credit.textContent='三维程序动画　/　合成配乐　/　24 fps'
+  $('#download').href=f.file
+  $('#source').href=f.source
+}
+play.onclick=start
+film.addEventListener('playing',()=>{play.hidden=true})
+film.addEventListener('ended',()=>{play.hidden=false})
+film.addEventListener('timeupdate',()=>{
+  for(const [i,e] of cues.entries())e.setAttribute('aria-current',String(film.currentTime>=+e.dataset.at && (!cues[i+1]||film.currentTime<+cues[i+1].dataset.at)))
+})
+addEventListener('hashchange',show)
+show()
 </script>
 </body></html>

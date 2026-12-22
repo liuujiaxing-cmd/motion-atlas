@@ -49,7 +49,53 @@
         "work": "谿山行旅图",
         "collection": "台北故宫博物院",
         "imageSource": "https://commons.wikimedia.org/wiki/File:Fan_Kuan_-_Travelers_Among_Mountains_and_Streams_-_Google_Art_Project.jpg"
-      }
+      },
+      "number": "001",
+      "watch": "https://liuujiaxing-cmd.github.io/motion-atlas/#lantern"
+    },
+    {
+      "id": "crane",
+      "number": "002",
+      "title": "回翎",
+      "titleEn": "The Returning Wing",
+      "theme": "时间与痕迹",
+      "themeEn": "Time and afterimages",
+      "description": "白鹤腾起，银蓝色的翼迹留在半空。等它落地回望，七秒前的自己还站在水的另一边。",
+      "descriptionEn": "A crane turns in the air. Across the water, a golden figure repeats the movement it made seven seconds earlier.",
+      "techniques": [
+        "procedural 3D animation",
+        "articulated wings",
+        "temporal compositing",
+        "procedural sound"
+      ],
+      "file": "films/crane/crane.mp4",
+      "poster": "films/crane/poster.jpg",
+      "watch": "https://liuujiaxing-cmd.github.io/motion-atlas/#crane",
+      "source": "https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/crane",
+      "durationSeconds": 22,
+      "fps": 24,
+      "frames": 528,
+      "width": 1280,
+      "height": 800,
+      "audio": "AAC stereo, no dialogue",
+      "chapters": [
+        {
+          "seconds": 0,
+          "name": "临水"
+        },
+        {
+          "seconds": 6,
+          "name": "腾起，蓝色翼迹"
+        },
+        {
+          "seconds": 11,
+          "name": "与七秒前相遇"
+        },
+        {
+          "seconds": 14,
+          "name": "金影散，白鹤回身"
+        }
+      ]
     }
   ],
   "archive": "catalog.json"

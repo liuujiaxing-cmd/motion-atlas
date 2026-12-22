@@ -4,7 +4,17 @@
 
 一部短片研究一个关于时间的视觉问题。每部作品都附有可播放的影片、观察线索和实现它的代码。
 
-## 01　[一灯过涧](https://liuujiaxing-cmd.github.io/motion-atlas/#lantern)　A Lantern over the Ravine
+## 002　[回翎](https://liuujiaxing-cmd.github.io/motion-atlas/#crane)　The Returning Wing
+
+[![空中的白鹤与它走过的弧线](films/crane/poster.jpg)](https://liuujiaxing-cmd.github.io/motion-atlas/#crane)
+
+**一只鹤能跳一支双人舞吗？** 第一次看翼尖，第二次看两只鹤俯身时的距离。金色身影沿用了白鹤七秒前的动作。
+
+[观看 MP4](https://liuujiaxing-cmd.github.io/motion-atlas/films/crane/crane.mp4)　·　[制作笔记与源码](films/crane)　·　22 秒，有声，无对白
+
+A crane dances with its own past. Its first turn leaves a trail of blue wings. On landing, the bird meets a golden echo of its earlier self.
+
+## 001　[一灯过涧](https://liuujiaxing-cmd.github.io/motion-atlas/#lantern)　A Lantern over the Ravine
 
 <a href="https://liuujiaxing-cmd.github.io/motion-atlas/#lantern"><img alt="提灯人牵着驮畜走过山脚的一座桥" width="295" src="films/lantern/poster.jpg"></a>
 
