@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第四拍 · Motion Atlas</title>
-<meta name="description" content="《一灯过涧》《回翎》《第四拍》。Motion Atlas 精选动态影像，附观看笔记、源代码与机器可读目录。">
-<meta property="og:image" content="https://liuujiaxing-cmd.github.io/motion-atlas/films/beat/poster.jpg">
+<title>借春 · Motion Atlas</title>
+<meta name="description" content="《一灯过涧》《回翎》《第四拍》《借春》。Motion Atlas 精选动态影像，附观看笔记、源代码与机器可读目录。">
+<meta property="og:image" content="https://liuujiaxing-cmd.github.io/motion-atlas/films/spring/poster.jpg">
 <link rel="alternate" type="application/json" href="films.json" title="Selected films">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle fill='%23eeac6d' cx='32' cy='32' r='24'/%3E%3C/svg%3E">
 <style>
@@ -56,11 +56,12 @@ main.wide video{width:100%;height:auto}
 }
 @media(max-width:740px){video{height:auto}.reel{gap:26px}main{margin-top:16px}.reel a{padding:11px 0 8px}}
 @media(max-width:520px){.reel{gap:0;justify-content:space-between;font-size:14px}.reel i{margin-right:5px;font-size:11px}}
+@media(max-width:480px){.reel a{flex:1;text-align:center;white-space:nowrap}.reel i{display:block;margin:0 0 3px}.reel a[aria-current]{border-bottom-width:2px}}
 </style>
 </head>
 <body>
 <header><strong><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><circle cx="15" cy="15" r="11.6" stroke-width="6" stroke-dasharray="2 4.074"/><circle cx="15" cy="15" r="2" fill="currentColor"/></svg>Motion Atlas</strong><nav><a href="archive.html">早期习作</a><a href="films.json">作品目录</a><a href="https://github.com/liuujiaxing-cmd/motion-atlas">GitHub ↗</a></nav></header>
-<div class="reel" role="navigation" aria-label="精选影片"><a href="#lantern"><i>001</i>一灯过涧</a><a href="#crane"><i>002</i>回翎</a><a href="#beat"><i>003</i>第四拍</a></div>
+<div class="reel" role="navigation" aria-label="精选影片"><a href="#lantern"><i>001</i>一灯过涧</a><a href="#crane"><i>002</i>回翎</a><a href="#beat"><i>003</i>第四拍</a><a href="#spring"><i>004</i>借春</a></div>
 <main>
 <div class="screen">
 <video id="film" controls playsinline preload="metadata"></video>
@@ -71,7 +72,7 @@ main.wide video{width:100%;height:auto}
 <div id="chapters"></div>
 <footer><span id="credit"></span><div><a download id="download">下载影片</a><a id="source">制作与源码 ↗</a><a href="catalog.json">习作 API</a></div></footer>
 </article></main>
-<noscript><a href="films/lantern/lantern.mp4">一灯过涧</a>　<a href="films/crane/crane.mp4">回翎</a>　<a href="films/beat/beat.mp4">第四拍</a></noscript>
+<noscript><a href="films/lantern/lantern.mp4">一灯过涧</a>　<a href="films/crane/crane.mp4">回翎</a>　<a href="films/beat/beat.mp4">第四拍</a>　<a href="films/spring/spring.mp4">借春</a></noscript>
 <script src="./engine.js"></script>
 <script src="./plates/print.js"></script>
 <script src="./plates/light.js"></script>
@@ -80,7 +81,7 @@ main.wide video{width:100%;height:auto}
 <script src="./plates/instruments.js"></script>
 <script src="./plates/pixel.js"></script>
 <script src="./atlas.js"></script>
-<script type="application/json" id="selection">[{"id":"lantern","title":"一灯过涧","titleEn":"A Lantern over the Ravine","theme":"尺度与显隐","themeEn":"Scale and revelation","description":"一盏灯引出过桥的行旅，绢纹随之显出山体的尺度。","descriptionEn":"A traveler carrying a lantern crosses a bridge as a monumental mountain resolves out of woven silk.","techniques":["articulated walk cycles","height-dependent fog","dynamic lighting","procedural sound"],"file":"films/lantern/lantern.mp4","poster":"films/lantern/poster.jpg","source":"https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/lantern","durationSeconds":23,"fps":24,"frames":552,"width":720,"height":1280,"audio":"AAC stereo, no dialogue","chapters":[{"seconds":0,"name":"绢面"},{"seconds":3,"name":"灯出石间"},{"seconds":10,"name":"过桥，群鸟起"},{"seconds":17,"name":"灯隐，山留"}],"inspiration":{"artist":"范宽","work":"谿山行旅图","collection":"台北故宫博物院","imageSource":"https://commons.wikimedia.org/wiki/File:Fan_Kuan_-_Travelers_Among_Mountains_and_Streams_-_Google_Art_Project.jpg"},"number":"001","watch":"https://liuujiaxing-cmd.github.io/motion-atlas/#lantern"},{"id":"crane","number":"002","title":"回翎","titleEn":"The Returning Wing","theme":"时间与痕迹","themeEn":"Time and afterimages","description":"白鹤腾起，银蓝色的翼迹留在半空。等它落地回望，七秒前的自己还站在水的另一边。","descriptionEn":"A crane turns in the air. Across the water, a golden figure repeats the movement it made seven seconds earlier.","techniques":["procedural 3D animation","articulated wings","temporal compositing","procedural sound"],"file":"films/crane/crane.mp4","poster":"films/crane/poster.jpg","watch":"https://liuujiaxing-cmd.github.io/motion-atlas/#crane","source":"https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/crane","durationSeconds":22,"fps":24,"frames":528,"width":1280,"height":800,"audio":"AAC stereo, no dialogue","chapters":[{"seconds":0,"name":"临水"},{"seconds":6,"name":"腾起，蓝色翼迹"},{"seconds":11,"name":"与七秒前相遇"},{"seconds":14,"name":"金影散，白鹤回身"}]},{"id":"beat","number":"003","title":"第四拍","titleEn":"The Fourth Beat","theme":"节拍与留白","themeEn":"Rhythm and rests","description":"先听两轮，再跟着数。一只黑猫从乐队里偷走了第四拍。等它把那一拍还回来，时间还对得上吗？","descriptionEn":"Count along as a black cat steals the fourth beat. Listen closely when the beat returns.","techniques":["animated screen print","articulated run cycle","swing syncopation","procedural jazz score"],"file":"films/beat/beat.mp4","poster":"films/beat/poster.jpg","watch":"https://liuujiaxing-cmd.github.io/motion-atlas/#beat","source":"https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/beat","durationSeconds":30,"fps":24,"frames":720,"width":1280,"height":720,"audio":"AAC stereo, no dialogue","chapters":[{"seconds":0,"name":"落针，数四拍"},{"seconds":7,"name":"少了一拍"},{"seconds":12,"name":"追过琴键，钻进铜管"},{"seconds":24,"name":"归还"}]}]</script>
+<script type="application/json" id="selection">[{"id":"lantern","title":"一灯过涧","titleEn":"A Lantern over the Ravine","theme":"尺度与显隐","themeEn":"Scale and revelation","description":"一盏灯引出过桥的行旅，绢纹随之显出山体的尺度。","descriptionEn":"A traveler carrying a lantern crosses a bridge as a monumental mountain resolves out of woven silk.","techniques":["articulated walk cycles","height-dependent fog","dynamic lighting","procedural sound"],"file":"films/lantern/lantern.mp4","poster":"films/lantern/poster.jpg","source":"https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/lantern","durationSeconds":23,"fps":24,"frames":552,"width":720,"height":1280,"audio":"AAC stereo, no dialogue","chapters":[{"seconds":0,"name":"绢面"},{"seconds":3,"name":"灯出石间"},{"seconds":10,"name":"过桥，群鸟起"},{"seconds":17,"name":"灯隐，山留"}],"inspiration":{"artist":"范宽","work":"谿山行旅图","collection":"台北故宫博物院","imageSource":"https://commons.wikimedia.org/wiki/File:Fan_Kuan_-_Travelers_Among_Mountains_and_Streams_-_Google_Art_Project.jpg"},"number":"001","watch":"https://liuujiaxing-cmd.github.io/motion-atlas/#lantern"},{"id":"crane","number":"002","title":"回翎","titleEn":"The Returning Wing","theme":"时间与痕迹","themeEn":"Time and afterimages","description":"白鹤腾起，银蓝色的翼迹留在半空。等它落地回望，七秒前的自己还站在水的另一边。","descriptionEn":"A crane turns in the air. Across the water, a golden figure repeats the movement it made seven seconds earlier.","techniques":["procedural 3D animation","articulated wings","temporal compositing","procedural sound"],"file":"films/crane/crane.mp4","poster":"films/crane/poster.jpg","watch":"https://liuujiaxing-cmd.github.io/motion-atlas/#crane","source":"https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/crane","durationSeconds":22,"fps":24,"frames":528,"width":1280,"height":800,"audio":"AAC stereo, no dialogue","chapters":[{"seconds":0,"name":"临水"},{"seconds":6,"name":"腾起，蓝色翼迹"},{"seconds":11,"name":"与七秒前相遇"},{"seconds":14,"name":"金影散，白鹤回身"}]},{"id":"beat","number":"003","title":"第四拍","titleEn":"The Fourth Beat","theme":"节拍与留白","themeEn":"Rhythm and rests","description":"先听两轮，再跟着数。一只黑猫从乐队里偷走了第四拍。等它把那一拍还回来，时间还对得上吗？","descriptionEn":"Count along as a black cat steals the fourth beat. Listen closely when the beat returns.","techniques":["animated screen print","articulated run cycle","swing syncopation","procedural jazz score"],"file":"films/beat/beat.mp4","poster":"films/beat/poster.jpg","watch":"https://liuujiaxing-cmd.github.io/motion-atlas/#beat","source":"https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/beat","durationSeconds":30,"fps":24,"frames":720,"width":1280,"height":720,"audio":"AAC stereo, no dialogue","chapters":[{"seconds":0,"name":"落针，数四拍"},{"seconds":7,"name":"少了一拍"},{"seconds":12,"name":"追过琴键，钻进铜管"},{"seconds":24,"name":"归还"}]},{"id":"spring","number":"004","title":"借春","titleEn":"Borrowed Spring","theme":"动作与移情","themeEn":"Gesture and empathy","description":"铁皮园丁摘下自己的发条钥匙，给一朵垂下头的铜花上弦。留意钥匙离开后，滴答声还能走多久。","descriptionEn":"A tin gardener gives its winding key to a drooping brass flower. Listen for the last tick.","techniques":["procedural 3D animation","stop-motion timing on twos","macro depth of field","synthesized music box and mechanical foley"],"file":"films/spring/spring.mp4","poster":"films/spring/poster.jpg","watch":"https://liuujiaxing-cmd.github.io/motion-atlas/#spring","source":"https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/spring","durationSeconds":24,"fps":24,"frames":576,"width":1280,"height":720,"audio":"AAC stereo, no dialogue","chapters":[{"seconds":0,"name":"工作台上的园丁"},{"seconds":4,"name":"摘下钥匙"},{"seconds":8,"name":"给铜花上弦"},{"seconds":13,"name":"最后一声滴答"},{"seconds":16,"name":"一粒种子"}]}]</script>
 <script>
 const $ = selector => document.querySelector(selector)
 const films=JSON.parse($('#selection').textContent), film=$('#film'), play=$('.play')
@@ -128,7 +129,8 @@ function show(){
     a.href=f.inspiration.imageSource
     a.textContent='《'+f.inspiration.work+'》'
     credit.replaceChildren('山石与林木取材于'+f.inspiration.artist,a,'，'+f.inspiration.collection+'藏。')
-  }else credit.textContent=f.id==='beat'?'套色版画动画　/　原创爵士乐　/　24 fps':'三维程序动画　/　合成配乐　/　24 fps'
+  }else if(f.id==='spring')credit.textContent='三维定格风格　/　每秒 12 个姿态　/　24 fps'
+  else credit.textContent=f.id==='beat'?'套色版画动画　/　原创爵士乐　/　24 fps':'三维程序动画　/　合成配乐　/　24 fps'
   $('#download').href=f.file
   $('#source').href=f.source
 }

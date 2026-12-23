@@ -140,6 +140,54 @@
           "name": "归还"
         }
       ]
+    },
+    {
+      "id": "spring",
+      "number": "004",
+      "title": "借春",
+      "titleEn": "Borrowed Spring",
+      "theme": "动作与移情",
+      "themeEn": "Gesture and empathy",
+      "description": "铁皮园丁摘下自己的发条钥匙，给一朵垂下头的铜花上弦。留意钥匙离开后，滴答声还能走多久。",
+      "descriptionEn": "A tin gardener gives its winding key to a drooping brass flower. Listen for the last tick.",
+      "techniques": [
+        "procedural 3D animation",
+        "stop-motion timing on twos",
+        "macro depth of field",
+        "synthesized music box and mechanical foley"
+      ],
+      "file": "films/spring/spring.mp4",
+      "poster": "films/spring/poster.jpg",
+      "watch": "https://liuujiaxing-cmd.github.io/motion-atlas/#spring",
+      "source": "https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/spring",
+      "durationSeconds": 24,
+      "fps": 24,
+      "frames": 576,
+      "width": 1280,
+      "height": 720,
+      "audio": "AAC stereo, no dialogue",
+      "chapters": [
+        {
+          "seconds": 0,
+          "name": "工作台上的园丁"
+        },
+        {
+          "seconds": 4,
+          "name": "摘下钥匙"
+        },
+        {
+          "seconds": 8,
+          "name": "给铜花上弦"
+        },
+        {
+          "seconds": 13,
+          "name": "最后一声滴答"
+        },
+        {
+          "seconds": 16,
+          "name": "一粒种子"
+        }
+      ]
     }
   ],
   "archive": "catalog.json"

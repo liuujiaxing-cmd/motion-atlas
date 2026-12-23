@@ -4,6 +4,16 @@
 
 一部短片研究一个关于时间的视觉问题。每部作品都附有可播放的影片、观察线索和实现它的代码。
 
+## 004　[借春](https://liuujiaxing-cmd.github.io/motion-atlas/#spring)　Borrowed Spring
+
+[![黄铜钥匙还在园丁头顶，铜花垂着头](films/spring/poster.jpg)](https://liuujiaxing-cmd.github.io/motion-atlas/#spring)
+
+**一个小动作，怎样让人看出它付出的代价？** 铁皮园丁给铜花上弦时，用的是自己的钥匙。听最后一声滴答，再看它头顶留下的方孔。
+
+[观看 MP4](https://liuujiaxing-cmd.github.io/motion-atlas/films/spring/spring.mp4)　·　[制作笔记与源码](films/spring)　·　24 秒，有声，无对白
+
+A tin gardener winds a brass flower with its own key. Watch the empty socket after the ticking stops. The miniature is animated in 3D, holding each pose for two frames.
+
 ## 003　[第四拍](https://liuujiaxing-cmd.github.io/motion-atlas/#beat)　The Fourth Beat
 
 [![黑猫跃过琴键，扑向一枚红色的四](films/beat/poster.jpg)](https://liuujiaxing-cmd.github.io/motion-atlas/#beat)
