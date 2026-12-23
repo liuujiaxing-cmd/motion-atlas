@@ -4,6 +4,16 @@
 
 一部短片研究一个关于时间的视觉问题。每部作品都附有可播放的影片、观察线索和实现它的代码。
 
+## 003　[第四拍](https://liuujiaxing-cmd.github.io/motion-atlas/#beat)　The Fourth Beat
+
+[![黑猫跃过琴键，扑向一枚红色的四](films/beat/poster.jpg)](https://liuujiaxing-cmd.github.io/motion-atlas/#beat)
+
+**能听见一段空白吗？** 跟着鼓点数到四。黑猫把最后一拍偷走，又抢在拍子落下之前还了回来。
+
+[观看 MP4](https://liuujiaxing-cmd.github.io/motion-atlas/films/beat/beat.mp4)　·　[制作笔记与源码](films/beat)　·　30 秒，有声，无对白
+
+A black cat steals the fourth beat. On its return the cat comes in four frames early, one triplet subdivision at 120 BPM.
+
 ## 002　[回翎](https://liuujiaxing-cmd.github.io/motion-atlas/#crane)　The Returning Wing
 
 [![空中的白鹤与它走过的弧线](films/crane/poster.jpg)](https://liuujiaxing-cmd.github.io/motion-atlas/#crane)

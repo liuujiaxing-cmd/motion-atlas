@@ -96,6 +96,50 @@
           "name": "金影散，白鹤回身"
         }
       ]
+    },
+    {
+      "id": "beat",
+      "number": "003",
+      "title": "第四拍",
+      "titleEn": "The Fourth Beat",
+      "theme": "节拍与留白",
+      "themeEn": "Rhythm and rests",
+      "description": "先听两轮，再跟着数。一只黑猫从乐队里偷走了第四拍。等它把那一拍还回来，时间还对得上吗？",
+      "descriptionEn": "Count along as a black cat steals the fourth beat. Listen closely when the beat returns.",
+      "techniques": [
+        "animated screen print",
+        "articulated run cycle",
+        "swing syncopation",
+        "procedural jazz score"
+      ],
+      "file": "films/beat/beat.mp4",
+      "poster": "films/beat/poster.jpg",
+      "watch": "https://liuujiaxing-cmd.github.io/motion-atlas/#beat",
+      "source": "https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/beat",
+      "durationSeconds": 30,
+      "fps": 24,
+      "frames": 720,
+      "width": 1280,
+      "height": 720,
+      "audio": "AAC stereo, no dialogue",
+      "chapters": [
+        {
+          "seconds": 0,
+          "name": "落针，数四拍"
+        },
+        {
+          "seconds": 7,
+          "name": "少了一拍"
+        },
+        {
+          "seconds": 12,
+          "name": "追过琴键，钻进铜管"
+        },
+        {
+          "seconds": 24,
+          "name": "归还"
+        }
+      ]
     }
   ],
   "archive": "catalog.json"
