@@ -188,6 +188,54 @@
           "name": "一粒种子"
         }
       ]
+    },
+    {
+      "id": "prism",
+      "number": "005",
+      "title": "白的剖面",
+      "titleEn": "Cross Section of White",
+      "theme": "色散与和声",
+      "themeEn": "Dispersion and harmony",
+      "description": "一条白线展开，玻璃薄片从中间依次升起。戴上耳机，听一个音怎样走向两侧，再回到原来的位置。",
+      "descriptionEn": "A line of white opens into an array of glass. Listen as a single pitch spreads across the stereo field and returns.",
+      "techniques": [
+        "kinetic glass sculpture",
+        "spectral ray projection",
+        "procedural optical effects",
+        "spatial sound synthesis"
+      ],
+      "file": "films/prism/prism.mp4",
+      "poster": "films/prism/poster.jpg",
+      "watch": "https://liuujiaxing-cmd.github.io/motion-atlas/#prism",
+      "source": "https://github.com/liuujiaxing-cmd/motion-atlas/tree/main/films/prism",
+      "durationSeconds": 24,
+      "fps": 24,
+      "frames": 576,
+      "width": 1344,
+      "height": 560,
+      "audio": "AAC stereo, no dialogue",
+      "chapters": [
+        {
+          "seconds": 0,
+          "name": "白线"
+        },
+        {
+          "seconds": 4,
+          "name": "玻璃切面"
+        },
+        {
+          "seconds": 9,
+          "name": "光带弯折"
+        },
+        {
+          "seconds": 13,
+          "name": "环阵"
+        },
+        {
+          "seconds": 18,
+          "name": "归一"
+        }
+      ]
     }
   ],
   "archive": "catalog.json"

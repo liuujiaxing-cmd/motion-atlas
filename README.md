@@ -4,6 +4,16 @@
 
 一部短片研究一个关于时间的视觉问题。每部作品都附有可播放的影片、观察线索和实现它的代码。
 
+## 005　[白的剖面](https://liuujiaxing-cmd.github.io/motion-atlas/#prism)　Cross Section of White
+
+[![展开的玻璃阵列折出从冷到暖的光](films/prism/poster.jpg)](https://liuujiaxing-cmd.github.io/motion-atlas/#prism)
+
+**能听见颜色散开吗？** 一条白线展开为 47 片玻璃。声音从 440 Hz 出发，向左右分离，最终回到同一个音高。
+
+[观看 MP4](https://liuujiaxing-cmd.github.io/motion-atlas/films/prism/prism.mp4)　·　[制作笔记与源码](films/prism)　·　24 秒，有声，无对白
+
+One line of white, one pitch at 440 Hz. A glass array unfolds as the tones separate across the stereo field, then converge again.
+
 ## 004　[借春](https://liuujiaxing-cmd.github.io/motion-atlas/#spring)　Borrowed Spring
 
 [![黄铜钥匙还在园丁头顶，铜花垂着头](films/spring/poster.jpg)](https://liuujiaxing-cmd.github.io/motion-atlas/#spring)
